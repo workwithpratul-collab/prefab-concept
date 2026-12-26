@@ -10,12 +10,14 @@ const ORDER = ["solar", "deck", "easy"];
 /** @param {Design} d @param {"day"|"eve"} [light] @returns {Promise<HTMLCanvasElement>} */
 export async function drawPlan(d, light = "day") {
   const at = (/** @type {string} */ part) => picture(`${ROOT}plan/${d.feet}-${part}-${light}.webp`);
-  const layers = await Promise.all([d.clad, ...ORDER.filter((e) => d.extras.includes(e))].map(at));
+  const extras = ORDER.filter((e) => d.extras.includes(e)).map((e) => `${e}-${d.clad}`);
+  // An extra that fails to load is left out. The home itself still shows.
+  const layers = await Promise.all([at(d.clad), ...extras.map((e) => at(e).catch(() => null))]);
   const c = document.createElement("canvas");
   c.width = layers[0].naturalWidth;
   c.height = layers[0].naturalHeight;
   const g = /** @type {CanvasRenderingContext2D} */ (c.getContext("2d"));
-  for (const l of layers) g.drawImage(l, 0, 0);
+  for (const l of layers) if (l) g.drawImage(l, 0, 0);
   return c;
 }
 

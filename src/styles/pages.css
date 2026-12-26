@@ -747,3 +747,18 @@
     opacity: 1 !important;
   }
 }
+
+/* Upright tablets and square windows: the picture goes on top, so the whole home stays in view. */
+@media (min-width: 60rem) and (max-aspect-ratio: 5/4) {
+  .design {
+    grid-template-columns: 1fr;
+  }
+  .design-pic {
+    height: 56vh;
+    height: 56svh;
+    z-index: 2;
+  }
+  .design-form {
+    padding: 1.8rem var(--gut) 3rem;
+  }
+}
