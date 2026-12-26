@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-root="./">
+  <head>
+    <!-- head -->
+    <title>Fourfold | Backyard homes that arrive finished (concept)</title>
+    <meta
+      name="description"
+      content="A concept website for prefab backyard homes: pick a length, take the roof off, check your lot and see one all-in price."
+    />
+    <script>
+      try {
+        if (sessionStorage.seen || matchMedia("(prefers-reduced-motion: reduce)").matches)
+          document.documentElement.classList.add("seen");
+      } catch {}
+    </script>
+  </head>
+  <body data-hero="0.9">
+    <!-- top -->
+    <main id="main">
+      <section class="arrive" id="arrive" aria-label="A backyard home">
+        <canvas
+          role="img"
+          aria-label="A small cedar house with a yellow door, a wooden deck and a lemon tree, in a fenced backyard"
+        ></canvas>
+        <h1 class="huge">Your backyard has <br />room for one more.</h1>
+        <div class="arrive-foot">
+          <p class="lead">
+            Fourfold homes are built indoors, finished to the last cupboard, and set down in one
+            piece.
+          </p>
+          <p class="acts">
+            <a class="fold-button" href="./lot/">Check if it fits</a
+            ><a class="plain" href="./design/">Design yours</a>
+          </p>
+        </div>
+        <p class="arrive-note">Concept website. Every picture is a 3D render.</p>
+      </section>
+
+      <section class="grow" id="grow" aria-labelledby="grow-title">
+        <canvas role="img" aria-label="The home from above, as long as you make it"></canvas>
+        <div class="grow-head">
+          <h2 class="big" id="grow-title">Pull it longer.</h2>
+          <p class="lead">
+            Always 14 feet wide, because that is what a road allows. You choose the rest.
+          </p>
+        </div>
+        <button
+          class="grow-pull"
+          type="button"
+          role="slider"
+          aria-label="Length of the home in feet"
+          aria-valuemin="28"
+          aria-valuemax="54"
+          aria-valuenow="28"
+        ></button>
+        <div class="grow-foot">
+          <dl class="grow-facts" aria-live="polite">
+            <div>
+              <dt>Length</dt>
+              <dd class="num" data-f="feet"></dd>
+            </div>
+            <div>
+              <dt>Inside</dt>
+              <dd class="num" data-f="area"></dd>
+            </div>
+            <div>
+              <dt>Rooms</dt>
+              <dd data-f="rooms"></dd>
+            </div>
+            <div>
+              <dt>All-in, from</dt>
+              <dd class="num" data-f="price"></dd>
+            </div>
+          </dl>
+          <div class="grow-stops" role="group" aria-label="Sizes we build"></div>
+        </div>
+      </section>
+
+      <section class="inside" id="inside" aria-labelledby="inside-title">
+        <div class="pin">
+          <canvas
+            role="img"
+            aria-label="The roof lifts away and shows a kitchen and living room, a bathroom and a bedroom"
+          ></canvas>
+          <div class="inside-head">
+            <h2 class="big" id="inside-title">Take the roof off.</h2>
+          </div>
+          <div class="rooms" inert>
+            <button class="room" type="button" data-room="liv"><span>Living room</span></button>
+            <button class="room" type="button" data-room="kitchen"><span>Kitchen</span></button>
+            <button class="room" type="button" data-room="bed"><span>Bedroom</span></button>
+          </div>
+          <p class="inside-hint">Step into a room.</p>
+        </div>
+      </section>
+
+      <section class="crane" id="crane" aria-labelledby="crane-title">
+        <div class="pin">
+          <canvas
+            role="img"
+            aria-label="A crane lifts the finished home from a truck, over the main house and into the backyard"
+          ></canvas>
+          <h2 class="big" id="crane-title">In by lunch.</h2>
+          <div class="crane-now" aria-live="polite">
+            <p class="crane-time num"></p>
+            <p class="crane-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="allin" aria-labelledby="allin-title">
+        <div class="allin-head">
+          <h2 class="big" id="allin-title">One price, unfolded.</h2>
+          <p class="lead">
+            The number you see already has the concrete, the crane and the city fees in it. Open it
+            up.
+          </p>
+        </div>
+        <div class="bill" data-bill="40"></div>
+        <p><a class="plain" href="./prices/">See every size and the monthly cost</a></p>
+      </section>
+
+      <section class="fit">
+        <img
+          src="./room/backyard.webp"
+          alt="A sage green home at the edge of a lawn in evening sun"
+          width="1920"
+          height="1200"
+          loading="lazy"
+        />
+        <div class="fit-card">
+          <h2 class="mid">Four feet from the fence is enough.</h2>
+          <p>
+            California lets a city ask for four feet at the sides and back, and no more. Draw your
+            yard and push a home around in it.
+          </p>
+          <a class="fold-button" href="./lot/">Draw my yard</a>
+        </div>
+      </section>
+    </main>
+    <!-- end -->
+    <dialog class="look" aria-label="Inside the home">
+      <img alt="" width="1920" height="1200" />
+      <div class="look-bar">
+        <h2 class="sub"></h2>
+        <p></p>
+        <button class="fold-button sun" type="button">Back to the plan</button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/home.js"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <!-- head -->
+    <title>Start a home | Fourfold (concept)</title>
+    <meta
+      name="description"
+      content="Tell us where the yard is. We visit, measure and give you one fixed price."
+    />
+  </head>
+  <body data-at="start">
+    <!-- top -->
+    <main id="main">
+      <section class="start">
+        <form class="start-form" novalidate>
+          <h1 class="big">Start with a visit.</h1>
+          <p class="lead">
+            We measure, look for pipes and wires, and give you one fixed price. It takes an hour.
+          </p>
+          <div class="field">
+            <label for="s-address">Address of the yard</label
+            ><input id="s-address" name="address" autocomplete="street-address" />
+            <p class="oops" id="e-address"></p>
+          </div>
+          <div class="field">
+            <label for="s-name">Your name</label
+            ><input id="s-name" name="name" autocomplete="name" />
+            <p class="oops" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="s-email">Email</label
+            ><input id="s-email" name="email" type="email" autocomplete="email" />
+            <p class="oops" id="e-email"></p>
+          </div>
+          <div class="field">
+            <label for="s-who">Who is it for?</label
+            ><select id="s-who" name="who">
+              <option>Parents</option>
+              <option>Myself, to work in</option>
+              <option>To rent out</option>
+              <option>Guests</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <button class="fold-button" type="submit">Ask for a visit</button>
+          <p class="note">
+            This is a concept site. What you type stays on this page and is sent to nobody.
+          </p>
+        </form>
+        <aside class="sheet" aria-label="Your design">
+          <img alt="" width="1920" height="1080" />
+          <h2 class="mid"></h2>
+          <p class="sheet-line"></p>
+          <div class="bill" data-sheet></div>
+          <p class="acts">
+            <a class="plain sheet-edit" href="../design/">Change it</a
+            ><button class="plain sheet-print" type="button">Print this page</button>
+          </p>
+        </aside>
+      </section>
+      <section class="thanks" hidden>
+        <h2 class="huge" tabindex="-1">Put the kettle on.</h2>
+        <p class="lead">
+          On a real site, someone would call within a day to pick a time. Your design is saved in
+          the link above.
+        </p>
+        <a class="fold-button" href="../">Back to the start</a>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>

@@ -1,0 +1,395 @@
+/* Paper white, garden ink, and one yellow: the front door. */
+:root {
+  --yellow: #f3cb45;
+  --yellow-2: #e9bb27;
+  --ink: #17291c;
+  --ink-2: #4a5a4d;
+  --paper: #fdfdfa;
+  --leaf: #e3ebd7;
+  --leaf-2: #cfdcbd;
+  --line: #cdd5c8;
+  --white: #fff;
+  --stop: #a63a1e;
+  --gut: clamp(1.2rem, 3.6vw, 4rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  font-family: "Familjen Grotesk Variable", "Familjen Grotesk", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+html.held {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+  max-width: 58ch;
+}
+img,
+canvas,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.75rem 1rem;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+.huge {
+  font-size: clamp(2.9rem, 1.2rem + 7vw, 8.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-weight: 580;
+}
+.big {
+  font-size: clamp(2.35rem, 1.3rem + 4.1vw, 5.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.042em;
+}
+.mid {
+  font-size: clamp(1.7rem, 1.25rem + 1.8vw, 2.9rem);
+  line-height: 1.03;
+  letter-spacing: -0.032em;
+}
+.sub {
+  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.lead {
+  font-size: clamp(1.18rem, 1.06rem + 0.5vw, 1.5rem);
+  line-height: 1.4;
+  max-width: 42ch;
+}
+.note {
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A button with one folded corner. It opens flat when you reach for it. */
+.fold-button {
+  white-space: nowrap;
+  --c: 1.05rem;
+  --b: var(--ink);
+  --f: #6b8a5d;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.4rem;
+  padding: 0 2.4rem 0 1.5rem;
+  background: var(--b);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  transition: clip-path 0.45s var(--ease);
+}
+.fold-button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--c);
+  height: var(--c);
+  background: linear-gradient(45deg, var(--f) 50%, transparent 50%);
+  transition:
+    translate 0.45s var(--ease),
+    scale 0.45s var(--ease);
+  transform-origin: 100% 0;
+}
+.fold-button:hover {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%);
+}
+.fold-button:hover::after {
+  scale: 0;
+}
+.fold-button:focus-visible {
+  outline: 0;
+  box-shadow:
+    inset 0 0 0 3px var(--b),
+    inset 0 0 0 6px var(--white);
+}
+.fold-button.small {
+  min-height: 2.75rem;
+  padding: 0 1.9rem 0 1.15rem;
+  --c: 0.8rem;
+}
+.fold-button.sun {
+  --b: var(--yellow);
+  --f: #b98f12;
+  color: var(--ink);
+}
+.fold-button.sun:focus-visible {
+  box-shadow:
+    inset 0 0 0 3px var(--yellow),
+    inset 0 0 0 6px var(--ink);
+}
+.plain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-underline-offset 0.3s var(--ease);
+}
+.plain:hover {
+  text-underline-offset: 0.5em;
+}
+
+.top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 4.25rem;
+  padding: 0 var(--gut);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 1.8vw, 2rem);
+  transition:
+    background 0.3s,
+    transform 0.45s var(--ease);
+}
+.top.solid {
+  background: var(--paper);
+  box-shadow: 0 1px var(--line);
+}
+.top.away {
+  transform: translateY(-101%);
+}
+.top:focus-within {
+  transform: none;
+}
+.brand {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  min-height: 2.75rem;
+}
+.mark {
+  width: 1.8rem;
+}
+.mark .m1 {
+  fill: var(--ink);
+}
+.mark .m2 {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.nav {
+  display: flex;
+  gap: clamp(0.8rem, 1.5vw, 1.7rem);
+}
+.nav a {
+  text-decoration: none;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 540;
+  white-space: nowrap;
+  background: linear-gradient(var(--ink), var(--ink)) 0 70% / 0 2px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+.nav a:hover,
+.nav a[aria-current] {
+  background-size: 100% 2px;
+}
+.menu-button {
+  display: none;
+  min-height: 2.75rem;
+  padding: 0 0.3rem;
+  font-weight: 650;
+}
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: var(--yellow);
+  padding: 5.5rem var(--gut) 2rem;
+  overflow-y: auto;
+  visibility: hidden;
+  transform: perspective(1400px) rotateX(-92deg);
+  transform-origin: top;
+  transition:
+    transform 0.5s var(--ease),
+    visibility 0s 0.5s;
+}
+.menu.open {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.6s var(--ease);
+}
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 3.6rem;
+  font-size: clamp(1.9rem, 8.4vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-decoration: none;
+  border-bottom: 1px solid #17291c33;
+}
+.menu a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+@media (max-width: 70rem) {
+  .nav {
+    display: none;
+  }
+  .menu-button {
+    display: block;
+  }
+}
+@media (max-width: 34rem) {
+  .top {
+    height: 3.75rem;
+  }
+  .top .fold-button {
+    display: none;
+  }
+}
+
+.foot {
+  background: var(--yellow);
+  padding: clamp(4rem, 9vw, 8rem) var(--gut) 2.2rem;
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.4rem);
+  position: relative;
+}
+.foot-line {
+  font-size: clamp(2.6rem, 1.2rem + 6vw, 7.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  font-weight: 580;
+  max-width: 13ch;
+}
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+}
+.foot-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.8rem;
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+}
+.foot-nav a {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 540;
+}
+.foot-nav a:hover {
+  text-decoration: underline;
+}
+.foot-small {
+  font-size: 1rem;
+  max-width: 76ch;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01s !important;
+    animation-duration: 0.01s !important;
+  }
+}

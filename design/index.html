@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <!-- head -->
+    <title>Design yours | Fourfold (concept)</title>
+    <meta
+      name="description"
+      content="Choose a length, a finish and extras. The picture and the all-in price change as you go."
+    />
+  </head>
+  <body data-at="design">
+    <!-- top -->
+    <main id="main">
+      <section class="design">
+        <div class="design-pic">
+          <canvas role="img" aria-label="Your design"></canvas
+          ><img class="design-still" alt="" hidden />
+          <div class="design-light" role="group" aria-label="Light">
+            <button type="button" aria-pressed="true" data-light="day">Day</button
+            ><button type="button" aria-pressed="false" data-light="eve">Evening</button>
+          </div>
+        </div>
+        <form class="design-form" aria-label="Your home">
+          <h1 class="mid">Design yours</h1>
+          <fieldset>
+            <legend class="legend">Length</legend>
+            <div class="picks d-feet"></div>
+          </fieldset>
+          <fieldset>
+            <legend class="legend">Outside</legend>
+            <div class="picks d-clad"></div>
+            <p class="note d-clad-line"></p>
+          </fieldset>
+          <fieldset>
+            <legend class="legend">Extras</legend>
+            <div class="d-extras"></div>
+          </fieldset>
+          <div class="design-sum" aria-live="polite">
+            <p class="design-price num"></p>
+            <p class="note">
+              All-in sample price: home, foundation, connections, permits and crane.
+            </p>
+          </div>
+          <p class="acts">
+            <a class="fold-button d-go" href="../start/">Send me this design</a
+            ><button class="plain d-copy" type="button">Copy a link to it</button>
+          </p>
+          <p class="note d-copied" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>
