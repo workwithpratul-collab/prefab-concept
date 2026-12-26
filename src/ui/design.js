@@ -119,7 +119,7 @@ export function startDesign() {
     try {
       view = new Blend(
         /** @type {HTMLCanvasElement} */ (need("canvas", box)),
-        { x: 0.5, y: 0.5 },
+        { x: 0.5, y: 0.04 },
         0.002,
       );
       view.put("a", pic);
