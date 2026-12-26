@@ -228,11 +228,24 @@
   height: 560vh;
   background: var(--leaf-2);
 }
-.crane h2 {
+/* A slip of paper with one corner folded, laid over a scene to carry its title. */
+.slip {
   position: absolute;
-  left: var(--gut);
-  top: clamp(4.8rem, 9vh, 6.5rem);
-  color: var(--ink);
+  z-index: 1;
+  left: 0;
+  top: 0;
+  padding: clamp(1.4rem, 3.4vh, 2.2rem) 3.2rem clamp(1.5rem, 3.6vh, 2.3rem) var(--gut);
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.9rem), calc(100% - 1.9rem) 100%, 0 100%);
+}
+.slip::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  background: linear-gradient(135deg, var(--leaf-2) 50%, transparent 50%);
 }
 .crane-now {
   position: absolute;

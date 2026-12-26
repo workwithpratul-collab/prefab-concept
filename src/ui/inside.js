@@ -12,9 +12,10 @@ export function startInside(root) {
   const rooms = need(".rooms", root);
   const place = () => {
     const f = film.fit();
+    const side = s === "t" ? 0.17 : 0.1;
     for (const b of all(".room", rooms)) {
       const [x, y] = spots[s][/** @type {"liv"|"kitchen"|"bed"} */ (b.dataset.room)];
-      b.style.left = `${clamp((x - f[0]) / f[2], 0.12, 0.88) * 100}%`;
+      b.style.left = `${clamp((x - f[0]) / f[2], side, 1 - side) * 100}%`;
       b.style.top = `${clamp((y - f[1]) / f[3], 0.12, 0.88) * 100}%`;
     }
   };

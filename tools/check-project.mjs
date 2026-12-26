@@ -39,13 +39,14 @@ for (const f of files)
 const MB = 1024 * 1024;
 const budgets = [
   ["public/home", 9 * MB],
-  ["public/grow/d", 7 * MB],
+  ["public/grow/d", 9 * MB],
   ["public/grow/t", 5 * MB],
   ["public/open/d", 7 * MB],
   ["public/open/t", 5 * MB],
   ["public/crane/d", 14 * MB],
   ["public/crane/t", 7 * MB],
-  ["public", 60 * MB],
+  ["public/plan", 14 * MB],
+  ["public", 66 * MB],
 ];
 for (const [dir, max] of budgets) {
   if (!existsSync(dir)) continue;

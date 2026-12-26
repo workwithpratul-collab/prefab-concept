@@ -92,29 +92,14 @@ html:not(.shown) .top .fold-button {
   overflow: hidden;
   background: var(--leaf-2);
 }
-.grow-head {
-  position: absolute;
-  left: var(--gut);
-  top: clamp(4.8rem, 9vh, 6.5rem);
-  display: grid;
-  gap: 0.8rem;
-}
 .grow-head .lead {
-  max-width: 25ch;
-  font-weight: 520;
+  max-width: 24ch;
+  margin-top: 0.8rem;
 }
-.grow-head::before,
-.inside-head::before {
-  content: "";
-  position: absolute;
-  inset: -9rem -14rem -7rem -6rem;
-  background: radial-gradient(closest-side, #f4f9ecd9, #f4f9ec00);
-  z-index: -1;
-}
-.grow-head,
-.inside-head {
-  z-index: 1;
-  isolation: isolate;
+@media (min-width: 60rem) {
+  .grow-head .lead {
+    max-width: 36ch;
+  }
 }
 .grow-pull {
   position: absolute;
@@ -200,11 +185,6 @@ html:not(.shown) .top .fold-button {
   height: 330vh;
   background: var(--leaf-2);
 }
-.inside-head {
-  position: absolute;
-  left: var(--gut);
-  top: clamp(4.8rem, 9vh, 6.5rem);
-}
 .rooms {
   position: absolute;
   inset: 0;
@@ -241,6 +221,11 @@ html:not(.shown) .top .fold-button {
 }
 .open .room:nth-child(3) {
   transition-delay: 0.2s;
+}
+@media (max-width: 700px) {
+  .room {
+    padding: 0 0.8rem;
+  }
 }
 .room:hover {
   background: var(--white);
