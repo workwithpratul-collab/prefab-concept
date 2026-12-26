@@ -1,17 +1,18 @@
 // The design tool. Every choice changes the picture, the price and the link.
-import { ROOT, shape } from "../config.js";
+import { ROOT } from "../config.js";
 import { CLADS, decode, dollars, encode, EXTRAS, MODELS, price } from "../domain/home.js";
 import { Blend } from "./blend.js";
-import { all, el, need, picture } from "./dom.js";
+import { all, el, need } from "./dom.js";
 import { gsap } from "./motion.js";
+import { boardMap, drawPlan, sayPlan } from "./plan.js";
 
 export function startDesign() {
   const d = decode(location.hash);
   const form = /** @type {HTMLFormElement} */ (need(".design-form"));
   const box = need(".design-pic");
-  const s = innerWidth < 960 ? "d" : shape();
-  const dir = `${ROOT}home/${s}/`;
+  /** @type {"day"|"eve"} */
   let light = "day";
+  let turn = 0;
   /** @type {Blend|null} */
   let view = null;
 
@@ -51,13 +52,24 @@ export function startDesign() {
     need(".d-extras").append(l);
   }
 
-  const src = () => (light === "eve" ? `${dir}eve.webp` : `${dir}${d.clad}.webp`);
   const paint = async (/** @type {number} */ seconds) => {
-    const pic = await picture(src());
+    const me = ++turn;
+    const pic = await drawPlan(d, light);
+    if (me !== turn) return;
     if (view) await view.lay(pic, seconds);
-    else need(".design-still").setAttribute("src", pic.src);
+    else flat(pic);
+  };
+  const flat = (/** @type {HTMLCanvasElement} */ pic) => {
+    const old = need("canvas", box);
+    pic.className = "design-still";
+    pic.setAttribute("role", "img");
+    pic.setAttribute("aria-label", old.getAttribute("aria-label") ?? "");
+    old.replaceWith(pic);
   };
   const shown = { p: price(d.feet, d.clad, d.extras) };
+  const say = (/** @type {number} */ n) => {
+    need(".design-price").textContent = need(".design-tag").textContent = dollars(n);
+  };
   const show = () => {
     need(".d-clad-line").textContent = CLADS[d.clad].line;
     const p = price(d.feet, d.clad, d.extras);
@@ -65,33 +77,24 @@ export function startDesign() {
       p,
       duration: 0.5,
       overwrite: true,
-      onUpdate: () =>
-        (need(".design-price").textContent = dollars(Math.round(shown.p / 100) * 100)),
+      onUpdate: () => say(Math.round(shown.p / 100) * 100),
     });
-    need(".design-price").textContent = dollars(shown.p);
+    say(shown.p);
     const code = encode(d);
     history.replaceState(null, "", `#${code}`);
     need(".d-go").setAttribute("href", `${ROOT}start/#${code}`);
-    const m = MODELS.find((q) => q.feet === d.feet) ?? MODELS[1];
-    need("canvas", box).setAttribute(
-      "aria-label",
-      `${m.name} in ${CLADS[d.clad].name.toLowerCase()}, ${light === "eve" ? "in the evening" : "by day"}`,
-    );
+    need("canvas", box).setAttribute("aria-label", sayPlan(d, light));
   };
   form.addEventListener("submit", (e) => e.preventDefault());
   form.addEventListener("input", () => {
     const f = new FormData(form);
-    const was = d.clad;
     d.feet = Number(f.get("feet"));
     d.clad = /** @type {import("../domain/home.js").Clad} */ (f.get("clad"));
     d.extras = f.getAll("extra").map(String);
-    if (d.clad !== was) {
-      if (light === "eve") setLight("day");
-      else paint(1.5);
-    }
+    paint(1.1);
     show();
   });
-  /** @param {string} v */
+  /** @param {"day"|"eve"} v */
   const setLight = (v) => {
     light = v;
     all("[data-light]").forEach((b) =>
@@ -101,7 +104,7 @@ export function startDesign() {
     show();
   };
   all("[data-light]").forEach((b) =>
-    b.addEventListener("click", () => setLight(b.dataset.light ?? "day")),
+    b.addEventListener("click", () => setLight(b.dataset.light === "eve" ? "eve" : "day")),
   );
   need(".d-copy").addEventListener("click", async () => {
     const out = need(".d-copied");
@@ -112,19 +115,17 @@ export function startDesign() {
       out.textContent = `Copy this address: ${location.href}`;
     }
   });
-  Promise.all([picture(src()), picture(`${dir}boards.webp`)]).then(([a, m]) => {
+  drawPlan(d, light).then((pic) => {
     try {
       view = new Blend(
         /** @type {HTMLCanvasElement} */ (need("canvas", box)),
-        { x: 0.4, y: 0.75 },
+        { x: 0.5, y: 0.5 },
         0.012,
       );
-      view.put("a", a);
-      view.put("m", m);
+      view.put("a", pic);
+      view.put("m", boardMap());
     } catch {
-      const i = /** @type {HTMLImageElement} */ (need(".design-still"));
-      i.hidden = false;
-      i.src = a.src;
+      flat(pic);
     }
   });
   show();

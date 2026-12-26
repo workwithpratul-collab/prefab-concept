@@ -3,13 +3,16 @@ import { ROOT } from "../config.js";
 import { area, CLADS, decode, encode, EXTRAS, MODELS, price } from "../domain/home.js";
 import { fillBill } from "./bill.js";
 import { need } from "./dom.js";
+import { drawPlan, sayPlan } from "./plan.js";
 
 export function startForm() {
   const d = decode(location.hash);
   const m = MODELS.find((q) => q.feet === d.feet) ?? MODELS[1];
-  const pic = /** @type {HTMLImageElement} */ (need(".sheet img"));
-  pic.src = `${ROOT}home/d/${d.clad}.webp`;
-  pic.alt = `The home in ${CLADS[d.clad].name.toLowerCase()}`;
+  drawPlan(d).then((pic) => {
+    pic.setAttribute("role", "img");
+    pic.setAttribute("aria-label", sayPlan(d));
+    need(".sheet-pic").replaceChildren(pic);
+  });
   need(".sheet h2").textContent = `${m.name} in ${CLADS[d.clad].name.toLowerCase()}`;
   need(".sheet-line").textContent =
     `${area(d.feet)} sq ft. ${[...d.extras.map((e) => EXTRAS[e].name)].join(", ") || "No extras"}.`;

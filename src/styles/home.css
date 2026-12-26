@@ -37,6 +37,11 @@
   opacity: 1;
   translate: 0 0;
 }
+@media (max-width: 700px) {
+  .arrive h1 br {
+    display: none;
+  }
+}
 .arrive-foot {
   position: absolute;
   right: 0;
@@ -341,8 +346,10 @@ dialog.look[open] {
 
 @media (max-width: 60rem) {
   .arrive h1 {
-    max-width: 9.5ch;
-    font-size: clamp(2.9rem, 14.2vw, 6rem);
+    max-width: none;
+    right: var(--gut);
+    text-wrap: balance;
+    font-size: clamp(2.6rem, 13.2vw, 6rem);
     top: 4.6rem;
   }
   .arrive-foot {

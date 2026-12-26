@@ -126,7 +126,7 @@ export function startLot() {
             y: (y1 + y2) / 2 - (flat ? 1 : -1.1),
             class: `l-num${flat ? " flat" : ""}`,
           },
-          `${Math.round(v)}`,
+          `${Math.round(v)} ft`,
         ),
       ];
     };

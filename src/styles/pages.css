@@ -148,11 +148,19 @@
 .design-light [aria-pressed="true"] {
   background: var(--yellow);
 }
+.design-tag {
+  display: none;
+}
 .design-form {
   padding: 5.6rem var(--gut) 2rem 2rem;
   display: grid;
   gap: 1.35rem;
   align-content: start;
+}
+.d-feet label {
+  padding-inline: 0.4rem;
+  justify-content: center;
+  white-space: nowrap;
 }
 .d-feet {
   grid-template-columns: repeat(3, 1fr);
@@ -245,6 +253,7 @@
   height: 100svh;
   position: sticky;
   top: 0;
+  overflow: hidden;
 }
 .lot-map svg {
   width: 100%;
@@ -316,8 +325,12 @@
     sans-serif;
   fill: #17291c;
   text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fdfdfa;
+  stroke-width: 1.6;
 }
 .l-text.street {
+  stroke: none;
   font-size: 3.4px;
   fill: #17291c;
 }
@@ -346,6 +359,11 @@
 }
 .l-home:focus-visible .l-body {
   stroke-width: 1.3;
+}
+.l-num {
+  paint-order: stroke;
+  stroke: #c8dbae;
+  stroke-width: 1.2;
 }
 .l-rule {
   stroke: #17291c;
@@ -565,11 +583,15 @@
   align-content: start;
   isolation: isolate;
 }
-.sheet > img {
+.sheet-pic {
+  aspect-ratio: 5 / 3.4;
+  background: #a9c9de;
+}
+.sheet-pic canvas {
+  display: block;
   width: 100%;
-  aspect-ratio: 16 / 8.4;
+  height: 100%;
   object-fit: cover;
-  object-position: 30% 70%;
 }
 .sheet .strip-top {
   font-size: 1.2rem;
@@ -638,6 +660,19 @@
   }
   .design-light {
     bottom: 0.8rem;
+  }
+  .design-tag {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: var(--gut);
+    bottom: 0.8rem;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    background: var(--paper);
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
   }
   .design-light button {
     min-height: 2.75rem;

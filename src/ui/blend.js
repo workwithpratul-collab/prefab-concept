@@ -66,11 +66,15 @@ export class Blend {
     this.canvas.height = Math.max(1, Math.round(this.canvas.clientHeight * d));
     this.draw();
   }
-  /** @param {"a"|"b"|"m"} slot @param {HTMLImageElement|HTMLVideoElement} pic */
+  /** @param {"a"|"b"|"m"} slot @param {HTMLImageElement|HTMLVideoElement|HTMLCanvasElement} pic */
   put(slot, pic) {
     const gl = this.gl;
-    const w = pic instanceof HTMLVideoElement ? pic.videoWidth : pic.naturalWidth;
-    const h = pic instanceof HTMLVideoElement ? pic.videoHeight : pic.naturalHeight;
+    const [w, h] =
+      pic instanceof HTMLVideoElement
+        ? [pic.videoWidth, pic.videoHeight]
+        : pic instanceof HTMLImageElement
+          ? [pic.naturalWidth, pic.naturalHeight]
+          : [pic.width, pic.height];
     this.tex[slot] ??= /** @type {WebGLTexture} */ (gl.createTexture());
     gl.activeTexture(gl.TEXTURE0 + ["a", "b", "m"].indexOf(slot));
     gl.bindTexture(gl.TEXTURE_2D, this.tex[slot]);
@@ -104,7 +108,7 @@ export class Blend {
     gl.uniform1f(this.uK, this.k);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  /** Lays picture b over picture a, then keeps it. @param {HTMLImageElement} pic @param {number} seconds @param {string} [ease] */
+  /** Lays picture b over picture a, then keeps it. @param {HTMLImageElement|HTMLCanvasElement} pic @param {number} seconds @param {string} [ease] */
   async lay(pic, seconds, ease = "power1.inOut") {
     this.turn = (this.turn ?? 0) + 1;
     const me = this.turn;
