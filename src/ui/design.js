@@ -120,7 +120,7 @@ export function startDesign() {
       view = new Blend(
         /** @type {HTMLCanvasElement} */ (need("canvas", box)),
         { x: 0.5, y: 0.5 },
-        0.012,
+        0.002,
       );
       view.put("a", pic);
       view.put("m", boardMap());

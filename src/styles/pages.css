@@ -149,7 +149,15 @@
   background: var(--yellow);
 }
 .design-tag {
-  display: none;
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  padding: 0.35rem 1.1rem 0.5rem;
+  background: var(--paper);
+  font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
 }
 .design-form {
   padding: 5.6rem var(--gut) 2rem 2rem;
