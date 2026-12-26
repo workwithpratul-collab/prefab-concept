@@ -13,12 +13,15 @@ const COUNT = 46;
 export function startGrow(root) {
   const s = shape();
   const pull = need(".grow-pull", root);
+  // The picture ends where the facts begin, so the whole home fits on a phone.
+  const foot = need(".grow-foot", root);
+  const room = () => root.style.setProperty("--foot", `${foot.offsetHeight}px`);
   const film = new Frames(
     /** @type {HTMLCanvasElement} */ (need("canvas", root)),
     (i) => `${ROOT}grow/${s}/${String(i).padStart(2, "0")}.webp`,
     COUNT,
     {
-      focus: s === "d" ? { x: 0.5, y: 0.6 } : { x: 0.5, y: 0.35 },
+      focus: s === "d" ? { x: 0.5, y: 0.6 } : { x: 0.5, y: 0.3 },
       onfirst: () => place(),
     },
   );
@@ -35,8 +38,9 @@ export function startGrow(root) {
     const f = film.fit();
     const x = a[0] + (b[0] - a[0]) * (i % 1);
     const y = a[1] + (b[1] - a[1]) * (i % 1);
-    pull.style.left = `${clamp((x - f[0]) / f[2], 0.06, 0.93) * 100}%`;
-    pull.style.top = `${clamp((y - f[1]) / f[3], 0.1, 0.9) * 100}%`;
+    const { clientWidth: w, clientHeight: h } = film.canvas;
+    pull.style.left = `${clamp(((x - f[0]) / f[2]) * w, 30, w - pull.offsetWidth * 0.7)}px`;
+    pull.style.top = `${clamp((y - f[1]) / f[3], 0.1, 0.9) * h}px`;
   };
   const show = () => {
     const f = Math.round(now.feet);
@@ -106,7 +110,9 @@ export function startGrow(root) {
     e.preventDefault();
     go(MODELS[clamp(i + by, 0, 2)].feet);
   });
+  new ResizeObserver(() => (room(), requestAnimationFrame(place))).observe(foot);
   addEventListener("resize", () => requestAnimationFrame(place));
+  room();
   show();
   // It grows once by itself, so nobody has to guess.
   const o = new IntersectionObserver(

@@ -101,6 +101,9 @@ html:not(.shown) .top .fold-button {
     max-width: 36ch;
   }
 }
+.grow canvas {
+  height: calc(100% - var(--foot, 0px));
+}
 .grow-pull {
   position: absolute;
   width: 4.6rem;
@@ -177,7 +180,7 @@ html:not(.shown) .top .fold-button {
 .grow-stops button:hover {
   background: var(--leaf);
 }
-.grow-stops [aria-pressed="true"] {
+.grow-stops button[aria-pressed="true"] {
   background: var(--yellow);
 }
 
