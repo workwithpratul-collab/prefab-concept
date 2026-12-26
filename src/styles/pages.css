@@ -482,6 +482,9 @@
   align-items: end;
   margin-bottom: clamp(2.5rem, 6vw, 5rem);
 }
+.life > * {
+  min-width: 0;
+}
 .life img {
   width: 100%;
   height: min(86vh, 50rem);

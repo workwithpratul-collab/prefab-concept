@@ -17,17 +17,17 @@
           <p>Set your yard, then drag the yellow home. Arrow keys move it too.</p>
           <form class="lot-form" aria-label="Your lot">
             <label class="slide"
-              ><span>Lot width <output class="num" data-for="width"></output></span
+              ><span>Lot width <strong class="num" data-for="width"></strong></span
               ><input type="range" name="width" min="30" max="120" value="60"
             /></label>
             <label class="slide"
-              ><span>Lot depth <output class="num" data-for="depth"></output></span
+              ><span>Lot depth <strong class="num" data-for="depth"></strong></span
               ><input type="range" name="depth" min="70" max="200" value="130"
             /></label>
             <label class="slide"
               ><span
                 >Front of house to back of house
-                <output class="num" data-for="house"></output></span
+                <strong class="num" data-for="house"></strong></span
               ><input type="range" name="house" min="20" max="70" value="38"
             /></label>
             <fieldset>
@@ -42,7 +42,7 @@
         </div>
         <div class="lot-map">
           <svg
-            role="img"
+            role="group"
             aria-label="Your lot from above"
             preserveAspectRatio="xMidYMid meet"
           ></svg>

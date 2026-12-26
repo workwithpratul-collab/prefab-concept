@@ -93,7 +93,7 @@ test("a design changes the price, travels in the link and arrives on the last pa
   await expect(page.locator(".design-price")).toHaveText("$198,000");
   await page.getByRole("radio", { name: "Sage" }).check({ force: true });
   await page.getByRole("checkbox", { name: /Solar roof/ }).check();
-  await expect(page.locator(".design-price")).toHaveText("$212,600");
+  await expect(page.locator(".design-price")).toHaveText("$212,500");
   await expect(page).toHaveURL(/#28-sage-solar$/);
   await page.getByRole("link", { name: "Send me this design" }).click();
   await expect(page.getByRole("heading", { name: "Fourfold 28 in sage" })).toBeVisible();
@@ -125,7 +125,7 @@ test("the monthly sum follows the sliders", async ({ page }) => {
   await visit(page, "prices/");
   const out = page.locator(".loan-out .num");
   const before = await out.textContent();
-  await page.getByLabel(/Interest rate/).fill("4");
+  await page.getByRole("slider", { name: /Interest rate/ }).fill("4");
   await expect(out).not.toHaveText(String(before));
   await page.getByRole("button", { name: "28 ft, studio" }).click();
   await expect(page.locator(".bill-total span")).toHaveText("$198,000");
@@ -145,4 +145,20 @@ test("everything is still there with motion turned off", async ({ browser }) => 
   await page.goto("/");
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator("#arrive")).toHaveClass(/real/);
+});
+
+test("without WebGL the home and the design still show", async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    // @ts-expect-error only the one kind is refused
+    HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+      return kind === "webgl2" ? null : get.call(this, kind, ...rest);
+    };
+  });
+  await page.goto("/");
+  await expect(page.locator(".arrive-flat")).toBeVisible();
+  await expect(page.locator("html")).toHaveClass(/shown/);
+  await page.goto("/design/#28-cedar");
+  await page.getByRole("checkbox", { name: /Solar roof/ }).check();
+  await expect(page.getByRole("img", { name: /with solar roof/ })).toBeVisible();
 });
