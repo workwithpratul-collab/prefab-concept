@@ -5,9 +5,9 @@ import { gsap } from "./motion.js";
 const VERTEX = `#version 300 es
 in vec2 p; out vec2 v; void main(){ v=p*.5+.5; v.y=1.-v.y; gl_Position=vec4(p,0,1); }`;
 const FRAGMENT = `#version 300 es
-precision highp float; in vec2 v; out vec4 o; uniform sampler2D uA,uB,uM; uniform vec4 uF; uniform float uK,uFold,uDrop;
+precision highp float; in vec2 v; out vec4 o; uniform sampler2D uA,uB,uM; uniform vec4 uF; uniform float uK,uFold;
 void main(){
-  vec2 uv=uF.xy+v*uF.zw; uv.y=max(uv.y-uDrop,.002); vec3 a=texture(uA,uv).rgb; if(uK<=0.){ o=vec4(a,1.); return; }
+  vec2 uv=uF.xy+v*uF.zw; vec3 a=texture(uA,uv).rgb; if(uK<=0.){ o=vec4(a,1.); return; }
   vec3 b=texture(uB,uv).rgb; vec3 m=texture(uM,uv).rgb; float at=m.r*.88+m.g*.12; float k=uK*1.04-at;
   float on=smoothstep(0.,.006,k)*step(.5,m.b); float edge=smoothstep(uFold,0.,abs(k-uFold*.55))*step(.5,m.b)*step(uK,.999);
   vec3 c=mix(a,b,uK>=1.?mix(0.,1.,step(.5,m.b)):on); if(uK>=1.) c=b; c=mix(c,vec3(1.,.995,.97),edge*.62); o=vec4(c,1.);
@@ -23,7 +23,7 @@ export function cover(iw, ih, w, h, fx = 0.5, fy = 0.5) {
 
 export class Blend {
   /** @param {HTMLCanvasElement} canvas @param {{x:number,y:number}} [focus] @param {number} [fold] width of the lit edge */
-  constructor(canvas, focus = { x: 0.5, y: 0.5 }, fold = 0.02, drop = 0) {
+  constructor(canvas, focus = { x: 0.5, y: 0.5 }, fold = 0.02) {
     const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
     if (!gl) throw new Error("no webgl2");
     this.gl = gl;
@@ -56,7 +56,6 @@ export class Blend {
     this.uK = gl.getUniformLocation(p, "uK");
     this.uF = gl.getUniformLocation(p, "uF");
     gl.uniform1f(gl.getUniformLocation(p, "uFold"), fold);
-    gl.uniform1f(gl.getUniformLocation(p, "uDrop"), drop);
     new ResizeObserver(() => this.resize()).observe(canvas);
     this.resize();
   }

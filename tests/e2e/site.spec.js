@@ -162,3 +162,28 @@ test("without WebGL the home and the design still show", async ({ page }) => {
   await page.getByRole("checkbox", { name: /Solar roof/ }).check();
   await expect(page.getByRole("img", { name: /with solar roof/ })).toBeVisible();
 });
+
+test("the landing picture has lawn under it, plain paper after it, and no menu over the headline", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#arrive")).toHaveClass(/real/, { timeout: 30000 });
+  const at = await page.evaluate(() => {
+    const box = (/** @type {string} */ s) =>
+      /** @type {Element} */ (document.querySelector(s)).getBoundingClientRect();
+    return {
+      screen: innerHeight,
+      picture: box("#arrive").bottom,
+      title: box("#grow-title").top,
+      titleEnd: box(".grow-head").bottom,
+      next: box("#grow").top,
+    };
+  });
+  expect(at.picture).toBeGreaterThan(at.screen * 1.1);
+  expect(at.title - at.picture).toBeGreaterThan(at.screen * 0.2);
+  expect(at.next).toBeGreaterThanOrEqual(at.titleEnd);
+  await page.evaluate(() => scrollTo({ top: 90, behavior: "instant" }));
+  await expect(page.locator("[data-top]")).toHaveClass(/away/);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(page.locator("[data-top]")).not.toHaveClass(/away/);
+});

@@ -1,10 +1,32 @@
 .arrive {
   position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 34rem;
+  /* One screen, then a stretch of lawn. The sheet ends in a folded corner, and the paper behind it shows. */
+  --lawn: min(17vw, 36vh);
+  --corner: clamp(3.2rem, 7vw, 7.5rem);
+  height: calc(max(100vh, 34rem) + var(--lawn));
+  height: calc(max(100svh, 34rem) + var(--lawn));
   background: var(--yellow);
   overflow: hidden;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--corner)),
+    calc(100% - var(--corner)) 100%,
+    0 100%
+  );
+}
+.arrive::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--corner);
+  height: var(--corner);
+  background: linear-gradient(135deg, var(--leaf-2) 50%, transparent 50%);
+}
+.arrive-first {
+  position: absolute;
+  inset: 0 0 var(--lawn);
 }
 .arrive canvas,
 .arrive-flat,
@@ -14,6 +36,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.arrive-flat {
+  object-position: 42% 30%;
 }
 .arrive h1 {
   position: absolute;
@@ -38,6 +63,9 @@
   translate: 0 0;
 }
 @media (max-width: 700px) {
+  .arrive {
+    --lawn: 15vh;
+  }
   .arrive h1 br {
     display: none;
   }
@@ -92,14 +120,25 @@ html:not(.shown) .top .fold-button {
   overflow: hidden;
   background: var(--leaf-2);
 }
-.grow-head .lead {
-  max-width: 24ch;
-  margin-top: 0.8rem;
+.grow-head {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 1.2rem 3rem;
+  align-items: end;
+  padding: clamp(7rem, 30vh, 19rem) var(--gut) clamp(2.6rem, 7vh, 4.5rem);
 }
-@media (min-width: 60rem) {
-  .grow-head .lead {
-    max-width: 36ch;
+@media (max-width: 700px) {
+  .grow-head {
+    grid-template-columns: 1fr;
+    padding-top: clamp(6rem, 22vh, 12rem);
   }
+}
+/* Two pictures never touch: there is always plain paper between them. */
+.grow {
+  margin-bottom: clamp(5rem, 20vh, 13rem);
+}
+.inside + .crane {
+  margin-top: clamp(5rem, 20vh, 13rem);
 }
 .grow canvas {
   height: calc(100% - var(--foot, 0px));
@@ -385,7 +424,7 @@ dialog.look[open] {
 @media (min-width: 60.01rem) {
   .arrive h1 {
     max-width: none;
-    font-size: min(6.5vw, 13.4vh);
+    font-size: min(6.5vw, 11.6vh);
     line-height: 0.88;
     top: clamp(4.4rem, 8.6vh, 6rem);
   }

@@ -10,7 +10,7 @@ export async function startArrive(root) {
   const s = shape();
   root.dataset.shape = s;
   const dir = `${ROOT}home/${s}/`;
-  const real = picture(`${dir}cedar.webp`);
+  const real = picture(`${dir}land.webp`);
   const done = () => {
     root.classList.add("real");
     html.classList.add("shown");
@@ -23,12 +23,7 @@ export async function startArrive(root) {
   /** @type {Blend} */
   let view;
   try {
-    view = new Blend(
-      canvas,
-      s === "d" ? { x: 0.35, y: 0.2 } : { x: 0.5, y: 0.6 },
-      0.03,
-      s === "d" ? 0.075 : 0,
-    );
+    view = new Blend(canvas, s === "d" ? { x: 0.42, y: 0.3 } : { x: 0.5, y: 0.5 }, 0.03);
   } catch {
     const i = await real;
     i.className = "arrive-flat";
@@ -40,13 +35,13 @@ export async function startArrive(root) {
     view.put("a", await real);
     return done();
   }
-  const paper = picture(`${dir}paper.webp`);
-  const map = picture(`${dir}map.webp`);
+  const paper = picture(`${dir}land-paper.webp`);
+  const map = picture(`${dir}land-map.webp`);
   const film = document.createElement("video");
   film.muted = true;
   film.playsInline = true;
   film.preload = "auto";
-  film.src = `${ROOT}home/paper-${s}.mp4`;
+  film.src = `${ROOT}home/land-${s}.mp4`;
   const played = await film.play().then(
     () => true,
     () => false,

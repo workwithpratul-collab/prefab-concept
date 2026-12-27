@@ -10,15 +10,18 @@ export function startPage() {
   const top = need("[data-top]");
   const menu = need("#menu");
   const button = need(".menu-button");
-  const tall = document.body.dataset.hero === undefined ? 0.02 : Number(document.body.dataset.hero);
+  // On the first screen the headline stands where the menu would be, so the menu waits until it has gone.
+  const title = document.body.dataset.hero === undefined ? null : need("h1");
   let last = scrollY;
   const onScroll = () => {
     const y = scrollY;
-    if (Math.abs(y - last) > 6) {
-      top.classList.toggle("away", y > last && y > 240 && !menu.classList.contains("open"));
-      last = y;
-    }
-    top.classList.toggle("solid", y > innerHeight * tall && !menu.classList.contains("open"));
+    const open = menu.classList.contains("open");
+    const end = title ? title.getBoundingClientRect().bottom + y : innerHeight * 0.02;
+    if (title && y > 24 && y < end) top.classList.toggle("away", !open);
+    else if (y <= 24) top.classList.remove("away");
+    else if (Math.abs(y - last) > 6) top.classList.toggle("away", y > last && y > 240 && !open);
+    if (Math.abs(y - last) > 6) last = y;
+    top.classList.toggle("solid", y > 24 && y >= end && !open);
   };
   const set = (/** @type {boolean} */ open) => {
     menu.classList.toggle("open", open);

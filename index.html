@@ -14,7 +14,7 @@
       } catch {}
     </script>
   </head>
-  <body data-hero="0.9">
+  <body data-hero>
     <!-- top -->
     <main id="main">
       <section class="arrive" id="arrive" aria-label="A backyard home">
@@ -22,57 +22,61 @@
           role="img"
           aria-label="A small cedar house with a yellow door, a wooden deck and a lemon tree, in a fenced backyard"
         ></canvas>
-        <h1 class="huge">Your backyard has <br />room for one more.</h1>
-        <div class="arrive-foot">
-          <p class="lead">
-            Fourfold homes are built indoors, finished to the last cupboard, and set down in one
-            piece.
-          </p>
-          <p class="acts">
-            <a class="fold-button" href="./lot/">Check if it fits</a
-            ><a class="plain" href="./design/">Design yours</a>
-          </p>
+        <div class="arrive-first">
+          <h1 class="huge">Your backyard has <br />room for one more.</h1>
+          <div class="arrive-foot">
+            <p class="lead">
+              Fourfold homes are built indoors, finished to the last cupboard, and set down in one
+              piece.
+            </p>
+            <p class="acts">
+              <a class="fold-button" href="./lot/">Check if it fits</a
+              ><a class="plain" href="./design/">Design yours</a>
+            </p>
+          </div>
+          <p class="arrive-note">Concept website. Every picture is a 3D render.</p>
         </div>
-        <p class="arrive-note">Concept website. Every picture is a 3D render.</p>
       </section>
 
-      <section class="grow" id="grow" aria-labelledby="grow-title">
-        <canvas role="img" aria-label="The home from above, as long as you make it"></canvas>
-        <div class="grow-head slip">
+      <section aria-labelledby="grow-title">
+        <div class="grow-head">
           <h2 class="big" id="grow-title">Pull it longer.</h2>
           <p class="lead">
             Always 14 feet wide, because that is what a road allows. You choose the rest.
           </p>
         </div>
-        <button
-          class="grow-pull"
-          type="button"
-          role="slider"
-          aria-label="Length of the home in feet"
-          aria-valuemin="28"
-          aria-valuemax="54"
-          aria-valuenow="28"
-        ></button>
-        <div class="grow-foot">
-          <dl class="grow-facts" aria-live="polite">
-            <div>
-              <dt>Length</dt>
-              <dd class="num" data-f="feet"></dd>
-            </div>
-            <div>
-              <dt>Inside</dt>
-              <dd class="num" data-f="area"></dd>
-            </div>
-            <div>
-              <dt>Rooms</dt>
-              <dd data-f="rooms"></dd>
-            </div>
-            <div>
-              <dt>All-in, from</dt>
-              <dd class="num" data-f="price"></dd>
-            </div>
-          </dl>
-          <div class="grow-stops" role="group" aria-label="Sizes we build"></div>
+        <div class="grow" id="grow">
+          <canvas role="img" aria-label="The home from above, as long as you make it"></canvas>
+          <button
+            class="grow-pull"
+            type="button"
+            role="slider"
+            aria-label="Length of the home in feet"
+            aria-valuemin="28"
+            aria-valuemax="54"
+            aria-valuenow="28"
+          ></button>
+          <div class="grow-foot">
+            <dl class="grow-facts" aria-live="polite">
+              <div>
+                <dt>Length</dt>
+                <dd class="num" data-f="feet"></dd>
+              </div>
+              <div>
+                <dt>Inside</dt>
+                <dd class="num" data-f="area"></dd>
+              </div>
+              <div>
+                <dt>Rooms</dt>
+                <dd data-f="rooms"></dd>
+              </div>
+              <div>
+                <dt>All-in, from</dt>
+                <dd class="num" data-f="price"></dd>
+              </div>
+            </dl>
+            <div class="grow-stops" role="group" aria-label="Sizes we build"></div>
+          </div>
         </div>
       </section>
 
