@@ -46,7 +46,7 @@
   top: clamp(4.8rem, 10.5vh, 7.5rem);
   max-width: 11.5ch;
 }
-/* The words and the button never wait for the film. Only the small note does. */
+/* The opening belongs to the paper. Every word waits until the house stands. */
 .arrive-note {
   opacity: 0;
   transition: opacity 0.7s;
@@ -57,9 +57,6 @@
 @media (max-width: 700px) {
   .arrive {
     --lawn: 15vh;
-  }
-  .arrive h1 br {
-    display: none;
   }
 }
 /* A strip of paper along the lawn. It slides in once the house stands, and never covers the trees. */
@@ -76,8 +73,8 @@
   translate: 102% 0;
   visibility: hidden;
   transition:
-    translate 0.9s var(--ease) 0.15s,
-    visibility 0s 0.15s;
+    translate 0.9s var(--ease) 0.75s,
+    visibility 0s 0.75s;
 }
 .arrive-foot::before {
   content: "";
@@ -100,7 +97,13 @@
   font-size: 1.2rem;
   font-weight: 540;
   line-height: 1.35;
-  transition: color 0.9s 0.4s;
+  opacity: 0;
+  transition:
+    opacity 0.8s 0.55s,
+    color 0.9s 0.4s;
+}
+.real .arrive-lead {
+  opacity: 1;
 }
 .night .arrive-lead {
   color: #fdfdfa;
@@ -495,10 +498,40 @@ dialog.look[open] {
 }
 
 .arrive h1 {
-  transition:
-    opacity 0.7s,
-    translate 1s var(--ease),
-    color 0.9s 0.4s;
+  transition: color 0.9s 0.4s;
+}
+/* The two lines rise out of the horizon, one after the other. */
+@media (min-width: 60.01rem) {
+  .arrive h1 span {
+    display: block;
+    clip-path: inset(-10% -5% 115% -5%);
+    translate: 0 0.55em;
+    transition:
+      clip-path 1.1s var(--ease),
+      translate 1.1s var(--ease);
+  }
+  .arrive h1 span + span {
+    transition-delay: 0.14s;
+  }
+  .arrive.real h1 span {
+    clip-path: inset(-10% -5% -25% -5%);
+    translate: 0;
+  }
+}
+/* On a phone the lines break where they fit, so the heading comes as one. */
+@media (max-width: 60rem) {
+  .arrive h1 {
+    clip-path: inset(-5% -5% 105% -5%);
+    translate: 0 0.4em;
+    transition:
+      clip-path 1.2s var(--ease),
+      translate 1.2s var(--ease),
+      color 0.9s 0.4s;
+  }
+  .arrive.real h1 {
+    clip-path: inset(-5% -5% -10% -5%);
+    translate: 0;
+  }
 }
 .night h1 {
   color: #fdfdfa;
@@ -589,11 +622,6 @@ dialog.look[open] {
   --paper: #17291c;
 }
 
-@media (max-width: 60rem) {
-  .arrive h1 br {
-    display: none;
-  }
-}
 /* A phone on its side: words left, house right, and the button in the first view. */
 @media (max-height: 30rem) and (min-aspect-ratio: 1.3) {
   .arrive {

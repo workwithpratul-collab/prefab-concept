@@ -63,12 +63,15 @@ export async function startArrive(root) {
       };
       step();
     });
-  const [p, m, r] = await Promise.all([paper, map, real]);
-  view.put("a", p);
-  view.put("m", m);
-  html.classList.add("shown");
-  await view.lay(r, still ? 0 : 2.4, "power2.inOut");
-  done();
+  try {
+    const [p, m, r] = await Promise.all([paper, map, real]);
+    view.put("a", p);
+    view.put("m", m);
+    await view.lay(r, still ? 0 : 2.4, "power2.inOut");
+  } finally {
+    // The words wait for the house, so they must come even if a picture did not.
+    done();
+  }
 }
 
 /** Day and night, spreading out from the house. @param {HTMLElement} root @param {string} dir @param {()=>Blend|null} get */

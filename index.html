@@ -23,6 +23,19 @@
           document.documentElement.classList.add("seen");
       } catch {}
     </script>
+    <noscript
+      ><style>
+        .arrive h1 span,
+        .arrive h1,
+        .arrive-lead,
+        .arrive-foot {
+          clip-path: none !important;
+          opacity: 1 !important;
+          translate: none !important;
+          visibility: visible !important;
+        }
+      </style></noscript
+    >
   </head>
   <body data-hero>
     <!-- top -->
@@ -33,7 +46,7 @@
           aria-label="A small cedar house with a yellow door, a wooden deck and a lemon tree, in a fenced backyard"
         ></canvas>
         <div class="arrive-first">
-          <h1 class="huge">Your backyard has <br />room for one more.</h1>
+          <h1 class="huge"><span>Your backyard has </span><span>room for one more.</span></h1>
           <p class="arrive-lead">
             Built indoors, finished to the last cupboard, and set down in one piece.
           </p>

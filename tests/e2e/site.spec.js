@@ -52,6 +52,33 @@ for (const url of PAGES)
     expect(errors).toEqual([]);
   });
 
+test("no words cover the opening, and they all come once the house stands", async ({ page }) => {
+  await page.goto("./");
+  const words = () =>
+    page.evaluate(() => ({
+      real: document.querySelector("#arrive")?.classList.contains("real"),
+      lead: getComputedStyle(/** @type {Element} */ (document.querySelector(".arrive-lead")))
+        .opacity,
+      foot: getComputedStyle(/** @type {Element} */ (document.querySelector(".arrive-foot")))
+        .visibility,
+      head: document.querySelector(".arrive h1")?.checkVisibility(),
+    }));
+  const early = await words();
+  if (!early.real) expect(early).toMatchObject({ lead: "0", foot: "hidden" });
+  await expect(page.locator("#arrive")).toHaveClass(/real/, { timeout: 30000 });
+  await expect.poll(async () => (await words()).lead).toBe("1");
+  await expect(page.locator(".arrive h1")).toBeInViewport();
+  // No letter stays behind the edge it rose from.
+  const cuts = () =>
+    page.evaluate(
+      () =>
+        [...document.querySelectorAll(".arrive h1, .arrive h1 span")]
+          .map((e) => getComputedStyle(e))
+          .filter((c) => /\s\d[\d.]*%/.test(c.clipPath.replace(/-[\d.]+%/g, ""))).length,
+    );
+  await expect.poll(cuts).toBe(0);
+});
+
 test("the paper home stands up, turns real, and only plays once", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#arrive")).toHaveClass(/real/, { timeout: 30000 });
