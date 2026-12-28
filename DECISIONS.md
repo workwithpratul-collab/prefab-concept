@@ -20,3 +20,6 @@
 - **The tape measure is worked out from the camera of the picture** (`src/data/tape.json`), so its marks are true feet on the grass. New pictures from another camera need new marks.
 - **Pages fold.** The old page closes like a sheet and the new one is already under it (`@view-transition` in `src/layout/head.html`). Without it, or with motion off, the page simply changes.
 - **Every press answers at once:** buttons give, prices roll, the chosen card folds its corner, the home in the yard lifts and lands. Numbers do not roll while something is being dragged.
+- **The enquiry waits for the house.** On a laptop it is a low strip over the lawn, on a phone only the bar at the bottom. Neither appears before the house stands. Pratul's feedback, 28 December.
+- **"Pull it longer" is one screen:** heading, home, facts and sizes. A browser test measures it.
+- **Pages know the order of the menu** (`src/layout/head.html`), so an earlier page folds back in from the left.

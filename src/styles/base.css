@@ -507,3 +507,19 @@ legend {
 ::view-transition-new(root) {
   animation: none;
 }
+/* Going back to an earlier page, that page folds open again from the left and covers this one. */
+@keyframes sheet-back {
+  from {
+    transform: perspective(1800px) rotateY(-94deg);
+    filter: brightness(0.72);
+  }
+}
+[data-turn="back"]::view-transition-old(root) {
+  animation: none;
+  z-index: 0;
+}
+[data-turn="back"]::view-transition-new(root) {
+  transform-origin: 0 50%;
+  animation: sheet-back 0.5s cubic-bezier(0.2, 0.5, 0.4, 1) both;
+  z-index: 2;
+}

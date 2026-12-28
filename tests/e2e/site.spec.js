@@ -72,6 +72,42 @@ test("the home grows by keyboard and by button", async ({ page }) => {
   await expect(page.locator('[data-f="area"]')).toHaveText("560 sq ft");
 });
 
+test("heading, home, price and sizes share one screen", async ({ page }) => {
+  await visit(page, "");
+  const at = await page.evaluate(() => {
+    const top = /** @type {Element} */ (document.querySelector(".longer")).getBoundingClientRect()
+      .top;
+    const end = /** @type {Element} */ (document.querySelector(".grow-stops"));
+    const bar = /** @type {HTMLElement} */ (document.querySelector("[data-reach]")).offsetHeight;
+    return { need: end.getBoundingClientRect().bottom - top, have: innerHeight - bar };
+  });
+  expect(at.need).toBeLessThanOrEqual(at.have);
+});
+
+test("a price is always one straight line", async ({ page }) => {
+  await visit(page, "design/");
+  await page.locator("main label", { hasText: "54 ft" }).click();
+  await page.waitForTimeout(700);
+  const lines = await page
+    .locator(".design-tag, .design-price")
+    .evaluateAll((list) =>
+      list.map(
+        (n) =>
+          new Set([...n.children].map((c) => Math.round(c.getBoundingClientRect().bottom))).size,
+      ),
+    );
+  expect(lines).toEqual([1, 1]);
+});
+
+test("pages know whether they are later or earlier in the menu", async ({ page }) => {
+  await visit(page, "homes/");
+  const turn = () => page.evaluate(() => document.documentElement.dataset.turn);
+  await page.goto("/prices/");
+  expect(await turn()).toBe("on");
+  await page.goto("/design/");
+  expect(await turn()).toBe("back");
+});
+
 test("the tape measure follows the home, one mark for every foot", async ({ page }) => {
   await visit(page, "");
   const grow = page.locator("#grow");

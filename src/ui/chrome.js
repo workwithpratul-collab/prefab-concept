@@ -24,7 +24,9 @@ export function startPage() {
     if (Math.abs(y - last) > 6) last = y;
     reach.classList.toggle(
       "on",
-      y > innerHeight * 0.8 && y < document.body.scrollHeight - innerHeight * 1.7 && !open,
+      (title ? document.documentElement.classList.contains("stands") : y > innerHeight * 0.8) &&
+        y < document.body.scrollHeight - innerHeight * 1.7 &&
+        !open,
     );
     top.classList.toggle("solid", y > 24 && y >= end && !open);
   };
@@ -53,5 +55,7 @@ export function startPage() {
     (e) => e.matches && menu.classList.contains("open") && set(false),
   );
   addEventListener("scroll", onScroll, { passive: true });
+  // On the home page the bar waits until the opening is over.
+  addEventListener("stands", onScroll);
   onScroll();
 }

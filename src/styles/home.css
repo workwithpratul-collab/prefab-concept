@@ -62,28 +62,48 @@
     display: none;
   }
 }
+/* A strip of paper along the lawn. It slides in once the house stands, and never covers the trees. */
 .arrive-foot {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: min(29rem, 100%);
   background: var(--paper);
-  padding: 1.7rem var(--gut) 1.5rem 1.9rem;
-  clip-path: polygon(1.9rem 0, 100% 0, 100% 100%, 0 100%, 0 1.9rem);
-  display: grid;
-  gap: 1.1rem;
+  padding: 0.8rem var(--gut) 0.9rem 2.2rem;
+  clip-path: polygon(1.4rem 0, 100% 0, 100% 100%, 0 100%, 0 1.4rem);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.6rem;
+  translate: 102% 0;
+  visibility: hidden;
+  transition:
+    translate 0.9s var(--ease) 0.15s,
+    visibility 0s 0.15s;
 }
 .arrive-foot::before {
   content: "";
   position: absolute;
   left: 0;
   top: 0;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 1.4rem;
+  height: 1.4rem;
   background: linear-gradient(-45deg, var(--leaf-2) 50%, transparent 50%);
 }
-.arrive-foot .lead {
-  font-size: 1.22rem;
+.real .arrive-foot {
+  translate: 0;
+  visibility: visible;
+}
+.arrive-lead {
+  position: absolute;
+  right: var(--gut);
+  top: calc(clamp(4.4rem, 8.6vh, 6rem) + 0.9 * min(6.5vw, 11.6vh));
+  width: 23rem;
+  font-size: 1.2rem;
+  font-weight: 540;
+  line-height: 1.35;
+  transition: color 0.9s 0.4s;
+}
+.night .arrive-lead {
+  color: #fdfdfa;
 }
 .arrive-note {
   position: absolute;
@@ -104,11 +124,19 @@ html:not(.shown) .top .fold-button {
     clip-path 0.45s var(--ease);
 }
 
-.grow {
-  position: relative;
+/* Heading, picture, facts and sizes share one screen, so nothing has to be scrolled for. */
+.longer {
   height: 100vh;
   height: 100svh;
-  min-height: 38rem;
+  min-height: 30rem;
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(5rem, 24vh, 14rem);
+}
+.grow {
+  position: relative;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   background: var(--leaf-2);
 }
@@ -117,17 +145,22 @@ html:not(.shown) .top .fold-button {
   grid-template-columns: 7fr 5fr;
   gap: 1.2rem 3rem;
   align-items: end;
-  padding: clamp(7rem, 30vh, 19rem) var(--gut) clamp(2.6rem, 7vh, 4.5rem);
+  padding: clamp(0.8rem, 2.4vh, 1.6rem) var(--gut) clamp(0.8rem, 2.2vh, 1.4rem);
 }
 @media (max-width: 700px) {
   .grow-head {
     grid-template-columns: 1fr;
-    padding-top: clamp(6rem, 22vh, 12rem);
+    gap: 0.3rem;
+    padding-block: 0.7rem;
   }
 }
 /* Two pictures never touch: there is always plain paper between them. */
-.grow {
+.longer {
   margin-bottom: clamp(5rem, 20vh, 13rem);
+}
+.longer .big {
+  font-size: min(5.4rem, 5.2vw, 9.5vh);
+  line-height: 1;
 }
 .inside + .crane {
   margin-top: clamp(5rem, 20vh, 13rem);
@@ -178,7 +211,7 @@ html:not(.shown) .top .fold-button {
   justify-content: space-between;
   align-items: center;
   gap: 1rem 2rem;
-  padding: 1rem var(--gut) 1.1rem;
+  padding: 0.7rem var(--gut) 0.8rem;
 }
 .grow-facts {
   display: grid;
@@ -405,13 +438,13 @@ dialog.look[open] {
     font-size: clamp(2.6rem, 13.2vw, 6rem);
     top: 4.6rem;
   }
-  .arrive-foot {
-    padding: 1.3rem var(--gut) 1.1rem;
-    gap: 0.8rem;
-  }
-  .arrive-foot .lead {
-    font-size: 1.12rem;
-    padding-left: 0.6rem;
+  .arrive-lead {
+    left: var(--gut);
+    width: auto;
+    top: calc(4.6rem + 2.95 * clamp(2.6rem, 13.2vw, 6rem));
+    right: var(--gut);
+    max-width: 21rem;
+    font-size: 1.06rem;
   }
   .arrive-note {
     display: none;
@@ -419,11 +452,16 @@ dialog.look[open] {
   .grow-foot {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.8rem;
+    gap: 0.6rem;
+    padding: 0.6rem var(--gut) 0.7rem;
   }
   .grow-facts {
     grid-template-columns: 1fr 1.35fr;
-    gap: 0.5rem 1rem;
+    gap: 0.3rem 1rem;
+  }
+  .grow-facts dt {
+    font-size: 0.92rem;
+    line-height: 1.2;
   }
   .grow-stops {
     display: grid;
@@ -466,8 +504,7 @@ dialog.look[open] {
   color: #fdfdfa;
 }
 .arrive-from {
-  border-top: 1px solid var(--line);
-  padding-top: 0.8rem;
+  white-space: nowrap;
 }
 .dusk {
   position: absolute;
@@ -538,9 +575,8 @@ dialog.look[open] {
 @media (max-width: 46rem) {
   .dusk {
     left: auto;
-    right: 0;
-    bottom: auto;
-    top: calc(5.2rem + 37vw);
+    right: var(--gut);
+    bottom: calc(4.6rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -567,11 +603,7 @@ dialog.look[open] {
     font-size: min(6vw, 13vh);
     top: 3.9rem;
   }
-  .arrive-foot {
-    width: 25rem;
-    padding-block: 0.9rem;
-    gap: 0.4rem;
-  }
+  .arrive-lead,
   .arrive-from,
   .arrive-note {
     display: none;
@@ -579,7 +611,7 @@ dialog.look[open] {
   .dusk {
     bottom: 1rem;
   }
-  .grow {
+  .longer {
     min-height: 0;
   }
 }
@@ -673,4 +705,80 @@ dialog.look[open] {
   stroke: #17291ccc;
   stroke-width: 4px;
   transition: opacity 0.25s;
+}
+
+.arrive-price {
+  display: none;
+}
+@media (max-width: 46rem) {
+  /* The bar at the bottom takes its place out of the screen. */
+  .longer {
+    height: calc(100vh - 3.5rem - env(safe-area-inset-bottom));
+    height: calc(100svh - 3.5rem - env(safe-area-inset-bottom));
+  }
+  .longer .big {
+    font-size: clamp(2rem, 10.4vw, 3.4rem);
+  }
+  .grow-head .lead {
+    font-size: 1.02rem;
+    line-height: 1.35;
+  }
+  .arrive-price {
+    display: block;
+    padding: 1.6rem var(--gut) 0;
+    font-size: 1.3rem;
+  }
+}
+
+@media (min-width: 60.01rem) {
+  /* As wide as it can be with the whole home still in the picture. */
+  .grow {
+    width: min(100% - 2 * var(--gut), (100vh - 12.5rem) * 2.6);
+    margin-inline: auto;
+  }
+  .grow-foot {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 90rem) {
+  .arrive-from span {
+    display: none;
+  }
+}
+
+/* A phone shows the picture alone. The two buttons live in the bar at the bottom. */
+@media (max-width: 46rem) {
+  .arrive-foot {
+    display: none;
+  }
+}
+@media (min-width: 46.01rem) and (max-width: 60rem) {
+  .arrive-lead {
+    display: none;
+  }
+}
+@media (max-width: 22.5rem) {
+  .arrive-lead {
+    font-size: 0.98rem;
+  }
+}
+/* A phone on its side is too low for one screen, so the picture gets a screen of its own. */
+@media (max-height: 30rem) and (min-aspect-ratio: 1.3) {
+  .longer {
+    height: auto;
+  }
+  .grow {
+    flex: none;
+    height: 100svh;
+  }
+  .grow-foot {
+    flex-direction: row;
+    align-items: center;
+  }
+  .grow-facts {
+    grid-template-columns: repeat(4, auto);
+  }
+  .grow-facts dd {
+    font-size: 1.05rem;
+  }
 }

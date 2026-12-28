@@ -17,7 +17,8 @@ export async function startArrive(root) {
   const done = () => {
     dusk(root, dir, () => live);
     root.classList.add("real");
-    html.classList.add("shown");
+    html.classList.add("shown", "stands");
+    dispatchEvent(new Event("stands"));
     try {
       sessionStorage.seen = "1";
     } catch {
