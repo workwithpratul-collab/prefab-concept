@@ -455,3 +455,55 @@ button {
 legend {
   font-weight: 600;
 }
+
+/* Every press gives a little, straight away. */
+:is(
+  .fold-button,
+  .tiles label,
+  .lines label,
+  .picks label,
+  .grow-stops button,
+  .l-lots button,
+  .room,
+  .person
+):active {
+  scale: 0.975;
+}
+:is(.tiles label, .lines label, .picks label, .grow-stops button, .l-lots button, .person) {
+  transition-property: background, border-color, scale;
+  transition-duration: 0.2s, 0.2s, 0.18s;
+}
+.rolls {
+  display: inline-block;
+  white-space: pre;
+}
+.menu nav a {
+  transform: perspective(700px) rotateX(-70deg);
+  transform-origin: 50% 0;
+  opacity: 0;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+.menu.open nav a {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 0.55s var(--ease) calc(0.14s + var(--i, 0) * 0.045s),
+    opacity 0.3s calc(0.14s + var(--i, 0) * 0.045s);
+}
+/* Pages turn like a folded sheet: the old one closes to the left, the new one is already under it. */
+@keyframes sheet-out {
+  to {
+    transform: perspective(1800px) rotateY(-94deg);
+    filter: brightness(0.72);
+  }
+}
+::view-transition-old(root) {
+  transform-origin: 0 50%;
+  animation: sheet-out 0.46s cubic-bezier(0.32, 0.16, 0.5, 0.86) both;
+  z-index: 2;
+}
+::view-transition-new(root) {
+  animation: none;
+}

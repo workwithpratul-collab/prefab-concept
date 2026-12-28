@@ -44,7 +44,10 @@ export function startPage() {
     "keydown",
     (e) => e.key === "Escape" && menu.classList.contains("open") && set(false),
   );
-  all("a", menu).forEach((a) => a.addEventListener("click", () => set(false)));
+  all("a", menu).forEach((a, i) => {
+    a.style.setProperty("--i", String(i));
+    a.addEventListener("click", () => set(false));
+  });
   matchMedia("(min-width: 70.01rem)").addEventListener(
     "change",
     (e) => e.matches && menu.classList.contains("open") && set(false),

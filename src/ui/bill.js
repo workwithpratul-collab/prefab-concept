@@ -1,6 +1,7 @@
 // The price as a folded sheet of paper: five strips that open to show what is in them.
 import { breakdown, dollars, price } from "../domain/home.js";
 import { all, el } from "./dom.js";
+import { roll } from "./feel.js";
 
 /** @param {HTMLElement} box @param {number} total */
 export function fillBill(box, total) {
@@ -8,10 +9,10 @@ export function fillBill(box, total) {
   if (box.children.length) {
     all(".strip", box).forEach((s, i) => {
       const c = s.querySelector(".strip-cost");
-      if (c) c.textContent = dollars(rows[i].cost);
+      if (c instanceof HTMLElement) roll(c, dollars(rows[i].cost));
     });
     const t = box.querySelector(".bill-total span");
-    if (t) t.textContent = dollars(total);
+    if (t instanceof HTMLElement) roll(t, dollars(total));
     return;
   }
   rows.forEach((r, i) => {

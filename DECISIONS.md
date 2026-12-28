@@ -16,3 +16,7 @@
 - **Starting takes four short steps.** Who, when, two money and house questions, then the address. The design and the yard's answer travel along.
 - **The office sorts people by how ready they are** and always says why in words, never only a score (`src/domain/leads.js`).
 - **Enquiries stay in the browser** (`src/data/store.js`). A real site replaces that one file with calls to a server.
+- **Rooms are pictures taken all the way round** (`public/around`, `src/ui/around.js`), turned by hand, by arrow keys or by two buttons. The living room and the kitchen share one, because they are one room. A real client's 360 photos go in the same way.
+- **The tape measure is worked out from the camera of the picture** (`src/data/tape.json`), so its marks are true feet on the grass. New pictures from another camera need new marks.
+- **Pages fold.** The old page closes like a sheet and the new one is already under it (`@view-transition` in `src/layout/head.html`). Without it, or with motion off, the page simply changes.
+- **Every press answers at once:** buttons give, prices roll, the chosen card folds its corner, the home in the yard lifts and lands. Numbers do not roll while something is being dragged.

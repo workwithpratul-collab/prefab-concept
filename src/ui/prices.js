@@ -2,6 +2,7 @@
 import { dollars, MODELS, monthly, price } from "../domain/home.js";
 import { fillBill } from "./bill.js";
 import { all, el, need } from "./dom.js";
+import { roll } from "./feel.js";
 
 export function startPrices() {
   let feet = 40;
@@ -19,7 +20,7 @@ export function startPrices() {
     need('[data-for="years"]').textContent = String(n("years"));
     need('[data-for="rent"]').textContent = `${dollars(n("rent"))} a month`;
     const left = m - n("rent");
-    need(".loan-out .num").textContent = dollars(Math.abs(left));
+    roll(need(".loan-out .num"), dollars(Math.abs(left)));
     need(".loan-line").textContent =
       left >= 0
         ? n("rent")

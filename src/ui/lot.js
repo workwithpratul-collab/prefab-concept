@@ -4,6 +4,7 @@ import { MODELS } from "../domain/home.js";
 import { check, EDGE, room, size, suggest } from "../domain/lot.js";
 import { clamp, el, need } from "./dom.js";
 import { gsap } from "./motion.js";
+import { tick } from "./feel.js";
 import { note, noted } from "../data/store.js";
 import { decode, encode } from "../domain/home.js";
 import { still } from "../config.js";
@@ -161,6 +162,20 @@ export function startLot() {
       c.fits ? `${Math.round(lot.width)} by ${Math.round(lot.depth)} ft yard. ${c.why}` : "",
     );
   };
+  /** A ring of flattened grass where it comes down. */
+  const land = () => {
+    if (still) return;
+    const { w, d } = size(p);
+    const r = svg("rect", { x: p.x, y: up(p.y, d), width: w, height: d, class: "l-land" });
+    ground.append(r);
+    r.animate(
+      [
+        { transform: "scale(1)", opacity: 0.9 },
+        { transform: "scale(1.22)", opacity: 0 },
+      ],
+      { duration: 620, easing: "cubic-bezier(.22,1,.36,1)" },
+    ).onfinish = () => r.remove();
+  };
   /** @param {import("../domain/lot.js").Place} to */
   const glide = (to) => {
     p = { ...p, turned: to.turned, feet: to.feet };
@@ -245,6 +260,8 @@ export function startLot() {
     e.preventDefault();
     gsap.killTweensOf(p);
     home.setPointerCapture(e.pointerId);
+    home.classList.add("up");
+    tick();
     const at = (/** @type {PointerEvent} */ m) =>
       new DOMPoint(m.clientX, m.clientY).matrixTransform(root.getScreenCTM()?.inverse());
     const s = at(e);
@@ -259,7 +276,12 @@ export function startLot() {
     home.addEventListener("pointermove", move);
     home.addEventListener(
       "lostpointercapture",
-      () => home.removeEventListener("pointermove", move),
+      () => {
+        home.removeEventListener("pointermove", move);
+        home.classList.remove("up");
+        tick(16);
+        land();
+      },
       { once: true },
     );
   });

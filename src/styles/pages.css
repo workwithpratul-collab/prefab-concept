@@ -1291,3 +1291,81 @@ dialog.who[open] {
     padding-top: 4.6rem;
   }
 }
+
+/* The chosen card folds its corner over */
+.tiles label::after,
+.lines label::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  background: linear-gradient(45deg, var(--yellow-2) 50%, var(--paper) 50%);
+  scale: 0;
+  transform-origin: 100% 0;
+  transition: scale 0.32s var(--ease);
+}
+.tiles label:has(:checked)::after,
+.lines label:has(:checked)::after {
+  scale: 1;
+}
+.l-home .l-shadow {
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.35s;
+}
+.l-home .l-body,
+.l-home .l-ridge,
+.l-home .l-door {
+  transition:
+    transform 0.35s var(--ease),
+    fill 0.25s;
+}
+.l-home.up .l-shadow {
+  transform: translate(1.8px, 2.4px);
+  opacity: 0.6;
+}
+.l-home.up :is(.l-body, .l-ridge, .l-door) {
+  transform: translate(-0.7px, -1.4px);
+}
+.l-land {
+  fill: none;
+  stroke: #fdfdfa;
+  stroke-width: 1.1;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.thanks {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.thanks-film {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 44%;
+  object-fit: cover;
+  mask: linear-gradient(90deg, transparent, #000 16%);
+}
+.thanks-next {
+  width: min(52%, 46rem);
+}
+@media (max-width: 60rem) {
+  .thanks {
+    padding-top: 20rem;
+    align-content: start;
+  }
+  .thanks-film {
+    width: 100%;
+    height: 21rem;
+    object-position: 50% 40%;
+    mask: linear-gradient(#000 80%, transparent);
+  }
+  .thanks-next {
+    width: 100%;
+  }
+}

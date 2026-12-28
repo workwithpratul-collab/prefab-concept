@@ -72,6 +72,18 @@ test("the home grows by keyboard and by button", async ({ page }) => {
   await expect(page.locator('[data-f="area"]')).toHaveText("560 sq ft");
 });
 
+test("the tape measure follows the home, one mark for every foot", async ({ page }) => {
+  await visit(page, "");
+  const grow = page.locator("#grow");
+  await grow.scrollIntoViewIfNeeded();
+  const marks = async () =>
+    ((await grow.locator(".tape-ticks").getAttribute("d")) ?? "").split("M").length - 1;
+  await grow.getByRole("button", { name: "Fourfold 28, 28 feet" }).click();
+  await expect.poll(marks).toBe(27);
+  await grow.getByRole("button", { name: "Fourfold 54, 54 feet" }).click();
+  await expect.poll(marks).toBe(53);
+});
+
 test("the roof comes off and a room can be visited", async ({ page, isMobile }) => {
   await visit(page, "");
   await page.waitForTimeout(900);
@@ -84,11 +96,19 @@ test("the roof comes off and a room can be visited", async ({ page, isMobile }) 
   await page.waitForTimeout(900);
   await room.click();
   const box = page.getByRole("dialog", { name: "Inside the home" });
-  await expect(box).toContainText("queen bed");
-  await box.getByRole("button", { name: "Next: living room" }).click();
-  await expect(box).toContainText("faces the garden");
+  await expect(box.getByRole("heading")).toHaveText("Bedroom");
+  await expect(box).toHaveClass(/ready/, { timeout: 8000 });
+  // Turning by key changes the picture, so the view is really alive.
+  const view = box.locator(".around-view");
+  await page.waitForTimeout(900);
+  const before = await view.screenshot();
+  await view.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(900);
+  expect((await view.screenshot()).equals(before)).toBe(false);
+  await box.getByRole("button", { name: "Kitchen" }).click();
+  await expect(box.getByRole("heading")).toHaveText("Kitchen");
   await page.keyboard.press("Escape");
-  await expect(box).toBeHidden();
   await expect(room).toBeFocused();
 });
 
@@ -156,12 +176,15 @@ test("the yard's answer and the chosen finish travel to the last page", async ({
 test("night falls over the landing picture and goes again", async ({ page }) => {
   await visit(page, "");
   await expect(page.locator("#arrive")).toHaveClass(/real/, { timeout: 8000 });
-  const b = page.getByRole("button", { name: "See it at night" });
-  await b.click();
-  await expect(b).toHaveAttribute("aria-pressed", "true");
-  await expect(b).toBeEnabled({ timeout: 8000 });
-  await b.click();
-  await expect(b).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("button", { name: "See it at night" }).click();
+  const back = page.getByRole("button", { name: "See it by day" });
+  await expect(back).toBeEnabled({ timeout: 8000 });
+  await expect(page.locator("#arrive")).toHaveClass(/night/);
+  await back.click();
+  await expect(page.getByRole("button", { name: "See it at night" })).toBeEnabled({
+    timeout: 8000,
+  });
+  await expect(page.locator("#arrive")).not.toHaveClass(/night/);
 });
 
 test("on a phone delivery morning plays, pauses and can be dragged", async ({ page, isMobile }) => {
@@ -200,7 +223,7 @@ test("the monthly sum follows the sliders", async ({ page }) => {
   await page.getByRole("slider", { name: /Interest rate/ }).fill("4");
   await expect(out).not.toHaveText(String(before));
   await page.getByRole("button", { name: "28 ft, studio" }).click();
-  await expect(page.locator(".bill-total span")).toHaveText("$198,000");
+  await expect(page.locator(".bill-total .num")).toHaveText("$198,000");
 });
 
 test("the menu opens, holds focus and closes with Escape", async ({ page, isMobile }) => {

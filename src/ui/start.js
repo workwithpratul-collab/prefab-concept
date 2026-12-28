@@ -1,10 +1,11 @@
 // The last page: four short steps beside a sheet with the visitor's own design on it.
-import { ROOT } from "../config.js";
+import { ROOT, still } from "../config.js";
 import { note, noted, readLeads, saveLeads } from "../data/store.js";
 import { area, CLADS, decode, encode, EXTRAS, MODELS, price } from "../domain/home.js";
 import { OWN, PAY, WHEN, WHO } from "../domain/leads.js";
 import { fillBill } from "./bill.js";
 import { all, el, need } from "./dom.js";
+import { tick } from "./feel.js";
 import { drawPlan, sayPlan } from "./plan.js";
 
 const STEPS = ["who", "when", "house", "you"];
@@ -79,7 +80,11 @@ export function startForm() {
       l.append(el("span", "", text));
       box.append(l);
       if (!moves) continue;
-      l.addEventListener("click", (e) => e.detail > 0 && setTimeout(() => go(at + 1), 200));
+      l.addEventListener("click", (e) => {
+        if (!e.detail) return;
+        tick();
+        setTimeout(() => go(at + 1), still ? 60 : 340); // the corner folds over first
+      });
       i.addEventListener("keydown", (e) => {
         if (e.key !== "Enter") return;
         e.preventDefault();
@@ -143,6 +148,14 @@ export function startForm() {
     const t = need(".thanks");
     t.hidden = false;
     scrollTo(0, 0);
+    tick(20);
+    // The paper home folds itself up once more, now for them.
+    const film = /** @type {HTMLVideoElement} */ (need(".thanks-film", t));
+    film.poster = `${ROOT}home/paper.webp`;
+    if (!still) {
+      film.src = `${ROOT}home/land-t.mp4`;
+      film.play().catch(() => {});
+    }
     need("h2", t).focus();
   });
   go(0, false);

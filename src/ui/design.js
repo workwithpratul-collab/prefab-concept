@@ -3,7 +3,7 @@ import { ROOT } from "../config.js";
 import { CLADS, decode, dollars, encode, EXTRAS, MODELS, price } from "../domain/home.js";
 import { Blend } from "./blend.js";
 import { all, el, need } from "./dom.js";
-import { gsap } from "./motion.js";
+import { roll, tick } from "./feel.js";
 import { note, noted } from "../data/store.js";
 import { boardMap, drawPlan, sayPlan } from "./plan.js";
 
@@ -67,20 +67,14 @@ export function startDesign() {
     pic.setAttribute("aria-label", old.getAttribute("aria-label") ?? "");
     old.replaceWith(pic);
   };
-  const shown = { p: price(d.feet, d.clad, d.extras) };
   const say = (/** @type {number} */ n) => {
-    need(".design-price").textContent = need(".design-tag").textContent = dollars(n);
+    roll(need(".design-price"), dollars(n));
+    roll(need(".design-tag"), dollars(n));
   };
   const show = () => {
     need(".d-clad-line").textContent = CLADS[d.clad].line;
     const p = price(d.feet, d.clad, d.extras);
-    gsap.to(shown, {
-      p,
-      duration: 0.5,
-      overwrite: true,
-      onUpdate: () => say(Math.round(shown.p / 100) * 100),
-    });
-    say(shown.p);
+    say(p);
     const code = encode(d);
     history.replaceState(null, "", `#${code}`);
     note("design", code);
@@ -93,6 +87,7 @@ export function startDesign() {
     d.feet = Number(f.get("feet"));
     d.clad = /** @type {import("../domain/home.js").Clad} */ (f.get("clad"));
     d.extras = f.getAll("extra").map(String);
+    tick();
     paint(1.1);
     show();
   });

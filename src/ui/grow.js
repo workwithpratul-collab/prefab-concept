@@ -4,7 +4,9 @@ import { area, dollars, MAX, MIN, modelAt, MODELS, price } from "../domain/home.
 import ends from "../data/ends.json";
 import { all, clamp, el, need } from "./dom.js";
 import { Frames } from "./frames.js";
+import { roll, tick } from "./feel.js";
 import { gsap } from "./motion.js";
+import { startTape } from "./tape.js";
 import { still } from "../config.js";
 
 const COUNT = 46;
@@ -25,7 +27,9 @@ export function startGrow(root) {
       onfirst: () => place(),
     },
   );
+  const tape = startTape(root, () => film.fit());
   const now = { feet: MIN };
+  let foot0 = MIN;
   const stops = need(".grow-stops", root);
   const track = ends[s];
 
@@ -41,14 +45,19 @@ export function startGrow(root) {
     const { clientWidth: w, clientHeight: h } = film.canvas;
     pull.style.left = `${clamp(((x - f[0]) / f[2]) * w, 30, w - pull.offsetWidth * 0.7)}px`;
     pull.style.top = `${clamp((y - f[1]) / f[3], 0.1, 0.9) * h}px`;
+    tape(now.feet);
   };
   const show = () => {
     const f = Math.round(now.feet);
     const m = modelAt(f);
     film.at((now.feet - MIN) / (MAX - MIN));
     place();
+    if (f !== foot0 && root.classList.contains("held")) tick(4);
+    foot0 = f;
     const put = (/** @type {string} */ k, /** @type {string} */ v) =>
-      (need(`[data-f="${k}"]`, root).textContent = v);
+      k === "price"
+        ? roll(need(`[data-f="${k}"]`, root), v)
+        : (need(`[data-f="${k}"]`, root).textContent = v);
     put("feet", `${f} ft`);
     put("area", `${area(f)} sq ft`);
     put("rooms", m.beds ? `${m.beds} bedroom${m.beds > 1 ? "s" : ""}, 1 bath` : "Studio, 1 bath");
@@ -90,6 +99,7 @@ export function startGrow(root) {
   };
   pull.addEventListener("pointerdown", (e) => {
     pull.setPointerCapture(e.pointerId);
+    root.classList.add("held");
     const x0 = e.clientX;
     const f0 = now.feet;
     const f = film.fit();
@@ -99,7 +109,12 @@ export function startGrow(root) {
     pull.addEventListener("pointermove", move);
     pull.addEventListener(
       "lostpointercapture",
-      () => (pull.removeEventListener("pointermove", move), settle()),
+      () => (
+        pull.removeEventListener("pointermove", move),
+        root.classList.remove("held"),
+        tick(14),
+        settle()
+      ),
       { once: true },
     );
   });

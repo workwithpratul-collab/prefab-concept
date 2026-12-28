@@ -1,19 +1,33 @@
-/** Rooms you can step into from the plan. */
+/** Places you can stand in. Two of them share one view and only start by facing another way.
+ * @type {Record<"liv"|"kitchen"|"bed"|"deck",{name:string,text:string,view:string,yaw:number,pitch:number}>} */
 export const ROOMS = {
   liv: {
     name: "Living room",
     text: "A window as tall as the wall at one end, and a sofa that faces the garden.",
-    alt: "The living end of the home: a round table under a yellow lamp, a sofa, and a tall window to the garden",
+    view: "liv",
+    yaw: 235,
+    pitch: -8,
   },
   kitchen: {
     name: "Kitchen",
     text: "Twelve feet of counter with a view of the fence, which is better than it sounds.",
-    alt: "A long kitchen counter under a wide window, with open shelves and a round table",
+    view: "liv",
+    yaw: 325,
+    pitch: -6,
   },
   bed: {
     name: "Bedroom",
     text: "Room for a full queen bed, a wardrobe, and walking round both of them.",
-    alt: "A bedroom with a made bed, a rust colored blanket and a window to the garden",
+    view: "bed",
+    yaw: 48,
+    pitch: -10,
+  },
+  deck: {
+    name: "The deck at dusk",
+    text: "Eight in the evening, forty steps from your own back door.",
+    view: "deck",
+    yaw: 345,
+    pitch: -4,
   },
 };
 /** Delivery morning, as moments in the film. */

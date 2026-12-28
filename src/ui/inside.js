@@ -3,6 +3,8 @@ import { ROOT, shape, still } from "../config.js";
 import { ROOMS } from "../data/words.js";
 import spots from "../data/rooms.json";
 import { all, clamp, el, need } from "./dom.js";
+import { Around } from "./around.js";
+import { tick } from "./feel.js";
 import { Frames } from "./frames.js";
 import { gsap, hold, ScrollTrigger } from "./motion.js";
 
@@ -15,7 +17,7 @@ export function startInside(root) {
     const f = film.fit();
     const side = s === "t" ? 0.17 : 0.1;
     for (const b of all(".room", rooms)) {
-      const [x, y] = spots[s][/** @type {"liv"|"kitchen"|"bed"} */ (b.dataset.room)];
+      const [x, y] = spots[s][/** @type {keyof typeof ROOMS} */ (b.dataset.room)];
       b.style.left = `${clamp((x - f[0]) / f[2], side, 1 - side) * 100}%`;
       b.style.top = `${clamp((y - f[1]) / f[3], 0.12, 0.88) * 100}%`;
     }
@@ -63,39 +65,62 @@ export function startInside(root) {
   }
 
   const box = /** @type {HTMLDialogElement} */ (need("dialog.look"));
-  const pic = /** @type {HTMLImageElement} */ (need("img", box));
   const names = /** @type {(keyof typeof ROOMS)[]} */ (Object.keys(ROOMS));
-  const next = need(".look-next", box);
-  /** @param {keyof typeof ROOMS} id */
-  const enter = (id) => {
+  const tabs = need(".look-rooms", box);
+  /** @type {Around|null} */
+  let view = null;
+  let turn = 0;
+  /** @param {keyof typeof ROOMS} id @param {boolean} [walk] true when coming from another room */
+  const enter = async (id, walk = false) => {
     const r = ROOMS[id];
-    pic.src = `${ROOT}room/${id}.webp`;
-    pic.alt = r.alt;
+    const me = ++turn;
     need("h2", box).textContent = r.name;
     need("p", box).textContent = r.text;
-    const after = names[(names.indexOf(id) + 1) % names.length];
-    next.textContent = `Next: ${ROOMS[after].name.toLowerCase()}`;
-    next.dataset.room = after;
+    all("button", tabs).forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.room === id)),
+    );
+    view ??= new Around(need(".look-view", box), { label: "Inside the home", low: -50, high: 45 });
+    view.canvas.setAttribute("aria-label", `${r.name}. Use the arrow keys to look around`);
+    const same = here === r.view;
+    here = r.view;
+    if (same && walk) return view.turn(r.yaw, r.pitch);
+    const veil = view.canvas;
+    if (walk && !still)
+      await veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" })
+        .finished;
+    await view.show(`around/${r.view}`);
+    if (me !== turn) return;
+    Object.assign(view, { yaw: r.yaw - (still ? 0 : 24), pitch: r.pitch, touched: false });
+    view.speed = { yaw: 0, pitch: 0 };
+    view.draw();
+    veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: still ? 0 : 420, fill: "forwards" });
+    box.classList.add("ready");
+    view.turn(r.yaw, r.pitch);
   };
-  next.addEventListener("click", () => {
-    enter(/** @type {keyof typeof ROOMS} */ (next.dataset.room));
-    if (!still)
-      pic.animate(
-        [
-          { opacity: 0.2, scale: 1.08 },
-          { opacity: 1, scale: 1 },
-        ],
-        520,
-      );
-  });
+  let here = "";
+  for (const id of names) {
+    const b = el(
+      "button",
+      "",
+      ROOMS[id].name.replace("The deck at dusk", "Deck").replace(" room", ""),
+    );
+    b.type = "button";
+    b.dataset.room = id;
+    b.addEventListener("click", () => {
+      tick();
+      enter(id, true);
+    });
+    tabs.append(b);
+  }
   for (const b of all(".room", rooms))
     b.addEventListener("click", () => {
       const at = b.getBoundingClientRect();
       box.style.setProperty("--x", `${at.x + at.width / 2}px`);
       box.style.setProperty("--y", `${at.y + at.height / 2}px`);
-      enter(/** @type {keyof typeof ROOMS} */ (b.dataset.room));
       box.showModal();
       hold(true);
+      here = "";
+      enter(/** @type {keyof typeof ROOMS} */ (b.dataset.room));
     });
   need(".look-back", box).addEventListener("click", () => box.close());
   box.addEventListener("close", () => hold(false));

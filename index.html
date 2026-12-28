@@ -47,7 +47,7 @@
               From <strong class="num">$198,000</strong>, crane and permits included.
             </p>
           </div>
-          <button class="dusk" type="button" aria-pressed="false">
+          <button class="dusk" type="button">
             <i aria-hidden="true"></i><span>See it at night</span>
           </button>
           <p class="arrive-note">Concept website. Every picture is a 3D render.</p>
@@ -109,8 +109,9 @@
             <button class="room" type="button" data-room="liv"><span>Living room</span></button>
             <button class="room" type="button" data-room="kitchen"><span>Kitchen</span></button>
             <button class="room" type="button" data-room="bed"><span>Bedroom</span></button>
+            <button class="room" type="button" data-room="deck"><span>Deck, evening</span></button>
           </div>
-          <p class="inside-hint">Step into a room.</p>
+          <p class="inside-hint">Step into a room and look around.</p>
         </div>
       </section>
 
@@ -188,14 +189,12 @@
     </main>
     <!-- end -->
     <dialog class="look" aria-label="Inside the home">
-      <img alt="" width="1920" height="1200" />
+      <div class="look-view"></div>
       <div class="look-bar">
         <h2 class="sub"></h2>
         <p></p>
-        <div class="acts">
-          <button class="fold-button sun look-next" type="button"></button
-          ><button class="plain look-back" type="button">Back to the plan</button>
-        </div>
+        <div class="look-rooms" role="group" aria-label="Rooms"></div>
+        <button class="plain look-back" type="button">Back to the plan</button>
       </div>
     </dialog>
     <script type="module" src="/src/home.js"></script>
