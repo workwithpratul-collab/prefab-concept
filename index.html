@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-root="./">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F3CB45" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="./logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/prefab-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A cedar backyard home with a yellow front door" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "homes",
+    "design",
+    "lot",
+    "how",
+    "prices",
+    "lives",
+    "questions",
+    "start",
+    "office",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "./*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>Fourfold | Backyard homes that arrive finished (concept)</title>
+    <meta
+      name="description"
+      content="A concept website for prefab backyard homes: pick a length, take the roof off, check your lot and see one all-in price."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HomeAndConstructionBusiness",
+        "name": "Fourfold (concept, not a real company)",
+        "description": "Prefab backyard homes, delivered finished by crane.",
+        "areaServed": "California",
+        "priceRange": "From $198,000"
+      }
+    </script>
+    <script>
+      try {
+        if (sessionStorage.seen || matchMedia("(prefers-reduced-motion: reduce)").matches)
+          document.documentElement.classList.add("seen");
+      } catch {}
+    </script>
+    <noscript
+      ><style>.arrive h1 span,.arrive h1,.arrive-lead,.arrive-foot{clip-path:none!important;opacity:1!important;visibility:visible!important;translate:none!important}</style></noscript
+    >
+    <script type="module" crossorigin src="./assets/home-sNe1L-SX.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/bill-CoRC11Yp.js">
+    <link rel="modulepreload" crossorigin href="./assets/blend-CUm03RLp.js">
+    <link rel="modulepreload" crossorigin href="./assets/crane-C7uktJcg.js">
+    <link rel="stylesheet" crossorigin href="./assets/bill-7E7OAhZc.css">
+    <link rel="stylesheet" crossorigin href="./assets/home-PjIDwBNA.css">
+  </head>
+  <body data-hero>
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="./" aria-current="page"
+    ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="m1" d="M3 14 16 3l13 11v15H3Z" />
+      <path class="m2" d="M16 3v26H3V14Z" /></svg
+    ><span>Fourfold</span></a
+  >
+  <nav class="nav" aria-label="Main">
+    <a href="./homes/">Homes</a>
+    <a href="./design/">Design yours</a>
+    <a href="./lot/">Will it fit?</a>
+    <a href="./how/">How it works</a>
+    <a href="./prices/">Prices</a>
+    <a href="./lives/">Who lives in one</a>
+  </nav>
+  <a class="fold-button small" href="./start/">Start a home</a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="./homes/">Homes</a>
+    <a href="./design/">Design yours</a>
+    <a href="./lot/">Will it fit?</a>
+    <a href="./how/">How it works</a>
+    <a href="./prices/">Prices</a>
+    <a href="./lives/">Who lives in one</a>
+    <a href="./questions/">Questions</a>
+    <a href="./start/">Start a home</a>
+  </nav>
+</div>
+
+    <main id="main">
+      <section class="arrive" id="arrive" aria-label="A backyard home">
+        <canvas
+          role="img"
+          aria-label="A small cedar house with a yellow door, a wooden deck and a lemon tree, in a fenced backyard"
+        ></canvas>
+        <div class="arrive-first">
+          <h1 class="huge"><span>Your backyard has </span><span>room for one more.</span></h1>
+          <p class="arrive-lead">
+            Built indoors, finished to the last cupboard, and set down in one piece.
+          </p>
+          <div class="arrive-foot">
+            <a class="fold-button" href="./lot/">Check if it fits</a
+            ><a class="plain" href="./design/">Design yours</a>
+            <p class="arrive-from">
+              From <strong class="num">$198,000</strong><span>, crane and permits included</span>
+            </p>
+          </div>
+          <button class="dusk" type="button">
+            <i aria-hidden="true"></i><span>See it at night</span>
+          </button>
+          <p class="arrive-note">Concept website. Every picture is a 3D render.</p>
+        </div>
+      </section>
+
+      <p class="arrive-price">
+        From <strong class="num">$198,000</strong>, crane and permits included.
+      </p>
+
+      <section class="longer" aria-labelledby="grow-title">
+        <div class="grow-head">
+          <h2 class="big" id="grow-title">Pull it longer.</h2>
+          <p class="lead">
+            Always 14 feet wide, because that is what a road allows. You choose the rest.
+          </p>
+        </div>
+        <div class="grow" id="grow">
+          <canvas role="img" aria-label="The home from above, as long as you make it"></canvas>
+          <button
+            class="grow-pull"
+            type="button"
+            role="slider"
+            aria-label="Length of the home in feet"
+            aria-valuemin="28"
+            aria-valuemax="54"
+            aria-valuenow="28"
+          ></button>
+          <div class="grow-foot">
+            <dl class="grow-facts" aria-live="polite">
+              <div>
+                <dt>Length</dt>
+                <dd class="num" data-f="feet"></dd>
+              </div>
+              <div>
+                <dt>Inside</dt>
+                <dd class="num" data-f="area"></dd>
+              </div>
+              <div>
+                <dt>Rooms</dt>
+                <dd data-f="rooms"></dd>
+              </div>
+              <div>
+                <dt>All-in, from</dt>
+                <dd class="num" data-f="price"></dd>
+              </div>
+            </dl>
+            <div class="grow-stops" role="group" aria-label="Sizes we build"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="inside" id="inside" aria-labelledby="inside-title">
+        <div class="pin">
+          <canvas
+            role="img"
+            aria-label="The roof lifts away and shows a kitchen and living room, a bathroom and a bedroom"
+          ></canvas>
+          <div class="inside-head slip">
+            <h2 class="big" id="inside-title">Take the roof off.</h2>
+          </div>
+          <div class="rooms" inert>
+            <button class="room" type="button" data-room="liv"><span>Living room</span></button>
+            <button class="room" type="button" data-room="kitchen"><span>Kitchen</span></button>
+            <button class="room" type="button" data-room="bed"><span>Bedroom</span></button>
+            <button class="room" type="button" data-room="deck"><span>Deck, evening</span></button>
+          </div>
+          <p class="inside-hint">Step into a room and look around.</p>
+        </div>
+      </section>
+
+      <section class="crane" id="crane" aria-labelledby="crane-title">
+        <div class="pin">
+          <canvas
+            role="img"
+            aria-label="A crane lifts the finished home from a truck, over the main house and into the backyard"
+          ></canvas>
+          <h2 class="big slip" id="crane-title">In by lunch.</h2>
+          <div class="crane-now" aria-live="polite">
+            <p class="crane-time num"></p>
+            <p class="crane-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="allin" aria-labelledby="allin-title">
+        <div class="allin-head">
+          <h2 class="big" id="allin-title">One price, unfolded.</h2>
+          <p class="lead">
+            The number you see already has the concrete, the crane and the city fees in it. Open it
+            up.
+          </p>
+        </div>
+        <div class="bill" data-bill="40"></div>
+        <p><a class="plain" href="./prices/">See every size and the monthly cost</a></p>
+      </section>
+
+      <section class="fit">
+        <img
+          src="./room/backyard.webp"
+          srcset="./room/backyard-m.webp 1080w, ./room/backyard.webp 1920w"
+          sizes="(max-width: 60rem) 92vw, 1600px"
+          alt="A sage green home at the edge of a lawn in evening sun"
+          width="1920"
+          height="1200"
+          loading="lazy"
+        />
+        <div class="fit-card">
+          <h2 class="mid">Four feet from the fence is enough.</h2>
+          <p>
+            California lets a city ask for four feet at the sides and back, and no more. Draw your
+            yard and push a home around in it.
+          </p>
+          <a class="fold-button" href="./lot/">Draw my yard</a>
+        </div>
+      </section>
+      <section class="block two ask-short" aria-labelledby="ask-title">
+        <div class="stack">
+          <h2 class="mid" id="ask-title">What people ask before they start</h2>
+          <p><a class="plain" href="./questions/">All the questions</a></p>
+        </div>
+        <dl class="rows">
+          <div>
+            <dt>How do people pay for it?</dt>
+            <dd>
+              Mostly by borrowing against the house they already own.
+              <a href="./prices/#pay">Four common ways</a>, with the catch in each.
+            </dd>
+          </div>
+          <div>
+            <dt>Can my city say no?</dt>
+            <dd>
+              California cities must allow one on most house lots, and have 60 days to answer a
+              complete application.
+            </dd>
+          </div>
+          <div>
+            <dt>How long does it take?</dt>
+            <dd>About eight months from our first visit, and one morning with a crane.</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <footer class="foot">
+  <p class="foot-line">Go and stand in your backyard. Now picture it.</p>
+  <div class="foot-row">
+    <a class="fold-button dark-b" href="./lot/">Check if it fits</a>
+    <a class="plain" href="./design/">Design a home</a>
+  </div>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="./homes/">Homes</a><a href="./design/">Design yours</a
+    ><a href="./lot/">Will it fit?</a><a href="./how/">How it works</a
+    ><a href="./prices/">Prices</a><a href="./lives/">Who lives in one</a
+    ><a href="./questions/">Questions</a><a href="./start/">Start a home</a
+    ><a href="./office/">For the builder: the office</a>
+  </nav>
+  <p class="foot-small">
+    <strong>Concept website.</strong> Fourfold is not a real company. Prices and people are samples,
+    and every picture is a 3D render. A real California builder shows its contractor license number
+    here.
+  </p>
+</footer>
+<div class="reach" data-reach>
+  <a href="./design/">Design yours</a>
+  <a href="./lot/">Check if it fits</a>
+</div>
+
+    <dialog class="look" aria-label="Inside the home">
+      <div class="look-view"></div>
+      <div class="look-bar">
+        <h2 class="sub"></h2>
+        <p></p>
+        <div class="look-rooms" role="group" aria-label="Rooms"></div>
+        <button class="plain look-back" type="button">Back to the plan</button>
+      </div>
+    </dialog>
+  </body>
+</html>

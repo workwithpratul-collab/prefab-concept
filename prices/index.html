@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F3CB45" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/prefab-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A cedar backyard home with a yellow front door" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "homes",
+    "design",
+    "lot",
+    "how",
+    "prices",
+    "lives",
+    "questions",
+    "start",
+    "office",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>Prices | Fourfold (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/familjen-grotesk-latin-wght-normal-CfZa4wxB.woff2">
+    <meta
+      name="description"
+      content="All-in sample prices for three sizes, where the money goes, and what a month could cost."
+    />
+    <script type="module" crossorigin src="../assets/bill-CoRC11Yp.js"></script>
+    <script type="module" crossorigin src="../assets/page-D6Ln-Pck.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/bill-7E7OAhZc.css">
+    <link rel="stylesheet" crossorigin href="../assets/page-C1OWJDI-.css">
+  </head>
+  <body data-at="prices">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../"
+    ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="m1" d="M3 14 16 3l13 11v15H3Z" />
+      <path class="m2" d="M16 3v26H3V14Z" /></svg
+    ><span>Fourfold</span></a
+  >
+  <nav class="nav" aria-label="Main">
+    <a href="../homes/">Homes</a>
+    <a href="../design/">Design yours</a>
+    <a href="../lot/">Will it fit?</a>
+    <a href="../how/">How it works</a>
+    <a href="../prices/" aria-current="page">Prices</a>
+    <a href="../lives/">Who lives in one</a>
+  </nav>
+  <a class="fold-button small" href="../start/">Start a home</a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../homes/">Homes</a>
+    <a href="../design/">Design yours</a>
+    <a href="../lot/">Will it fit?</a>
+    <a href="../how/">How it works</a>
+    <a href="../prices/" aria-current="page">Prices</a>
+    <a href="../lives/">Who lives in one</a>
+    <a href="../questions/">Questions</a>
+    <a href="../start/">Start a home</a>
+  </nav>
+</div>
+
+    <main id="main">
+      <section class="head">
+        <h1 class="huge">One number, with nothing hiding behind it.</h1>
+      </section>
+      <section class="price">
+        <div>
+          <div class="picks three p-feet" role="group" aria-label="Size"></div>
+          <div class="bill" data-bill="40"></div>
+        </div>
+        <form class="loan" aria-label="Monthly cost">
+          <h2 class="mid">By the month</h2>
+          <label class="slide"
+            ><span>Money down <strong class="num" data-for="down"></strong></span
+            ><input type="range" name="down" min="0" max="50" step="5" value="20"
+          /></label>
+          <label class="slide"
+            ><span>Interest rate <strong class="num" data-for="rate"></strong></span
+            ><input type="range" name="rate" min="3" max="12" step="0.25" value="7.5"
+          /></label>
+          <label class="slide"
+            ><span>Years <strong class="num" data-for="years"></strong></span
+            ><input type="range" name="years" min="10" max="30" step="5" value="25"
+          /></label>
+          <label class="slide"
+            ><span>Rent it could earn <strong class="num" data-for="rent"></strong></span
+            ><input type="range" name="rent" min="0" max="5000" step="50" value="0"
+          /></label>
+          <p class="loan-out" aria-live="polite">
+            <span class="num"></span><span class="loan-line"></span>
+          </p>
+          <p class="note">
+            A plain loan sum with numbers you choose. It is not an offer, and it leaves out taxes
+            and insurance. Check rents for your own street before you count on them.
+          </p>
+        </form>
+      </section>
+      <section class="block two" id="pay" aria-labelledby="pay-title">
+        <div class="stack">
+          <h2 class="mid" id="pay-title">Four ways people pay for it</h2>
+          <p>
+            Ask a lender about all four. The cheapest one depends on the rate of the mortgage you
+            already have.
+          </p>
+        </div>
+        <dl class="rows">
+          <div>
+            <dt>A line on your house</dt>
+            <dd>
+              You borrow against what your home is worth and draw it as you need it. Your old
+              mortgage stays as it is. The rate can move.
+            </dd>
+          </div>
+          <div>
+            <dt>A second loan</dt>
+            <dd>One sum at one fixed rate, paid back beside your mortgage. Easy to plan around.</dd>
+          </div>
+          <div>
+            <dt>A new, bigger mortgage</dt>
+            <dd>
+              One loan replaces the old one and pays for the home. Rarely wise if your old rate is
+              lower than today's.
+            </dd>
+          </div>
+          <div>
+            <dt>A building loan</dt>
+            <dd>
+              Some lenders count what the property will be worth with the new home on it. More
+              paperwork, and it suits people with less in their house so far.
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="block two">
+        <h2 class="mid">What can move the price</h2>
+        <ul class="rows">
+          <li>
+            <h3>A long way to the sewer</h3>
+            <p>The first 60 feet of trench are in the price. After that it is by the foot.</p>
+          </li>
+          <li>
+            <h3>A slope</h3>
+            <p>More than about three feet across the home needs a taller foundation.</p>
+          </li>
+          <li>
+            <h3>A hard lift</h3>
+            <p>Wires, big trees or a narrow street can mean a bigger crane.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="block tight">
+        <p class="acts">
+          <a class="fold-button" href="../start/">Ask for a visit</a
+          ><a class="plain" href="../lot/">Check if it fits first</a>
+        </p>
+      </section>
+      <section class="block tight">
+        <p class="source">
+          Sample prices, set inside published 2026 ranges for California:
+          <a
+            href="https://www.dwell.com/article/bequall-single-family-studio-california-backyard-homes-adu-534e9c09"
+            >$195,000 to $250,000 for a 390 sq ft home</a
+          >
+          and
+          <a href="https://durasheds.com/blogs/news/how-much-does-an-adu-cost-in-california-2026"
+            >$260,000 to $310,000 for an 800 sq ft home</a
+          >. A real client's price list replaces them.
+        </p>
+      </section>
+    </main>
+    <footer class="foot">
+  <p class="foot-line">Go and stand in your backyard. Now picture it.</p>
+  <div class="foot-row">
+    <a class="fold-button dark-b" href="../lot/">Check if it fits</a>
+    <a class="plain" href="../design/">Design a home</a>
+  </div>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="../homes/">Homes</a><a href="../design/">Design yours</a
+    ><a href="../lot/">Will it fit?</a><a href="../how/">How it works</a
+    ><a href="../prices/">Prices</a><a href="../lives/">Who lives in one</a
+    ><a href="../questions/">Questions</a><a href="../start/">Start a home</a
+    ><a href="../office/">For the builder: the office</a>
+  </nav>
+  <p class="foot-small">
+    <strong>Concept website.</strong> Fourfold is not a real company. Prices and people are samples,
+    and every picture is a 3D render. A real California builder shows its contractor license number
+    here.
+  </p>
+</footer>
+<div class="reach" data-reach>
+  <a href="../design/">Design yours</a>
+  <a href="../lot/">Check if it fits</a>
+</div>
+
+  </body>
+</html>

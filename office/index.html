@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F3CB45" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/prefab-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A cedar backyard home with a yellow front door" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "homes",
+    "design",
+    "lot",
+    "how",
+    "prices",
+    "lives",
+    "questions",
+    "start",
+    "office",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>The office | Fourfold (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/familjen-grotesk-latin-wght-normal-CfZa4wxB.woff2">
+    <meta
+      name="description"
+      content="For the builder: every enquiry with its design, how ready the buyer is, and how full the factory is."
+    />
+    <script type="module" crossorigin src="../assets/bill-CoRC11Yp.js"></script>
+    <script type="module" crossorigin src="../assets/page-D6Ln-Pck.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/bill-7E7OAhZc.css">
+    <link rel="stylesheet" crossorigin href="../assets/page-C1OWJDI-.css">
+  </head>
+  <body data-at="office">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../"
+    ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="m1" d="M3 14 16 3l13 11v15H3Z" />
+      <path class="m2" d="M16 3v26H3V14Z" /></svg
+    ><span>Fourfold</span></a
+  >
+  <nav class="nav" aria-label="Main">
+    <a href="../homes/">Homes</a>
+    <a href="../design/">Design yours</a>
+    <a href="../lot/">Will it fit?</a>
+    <a href="../how/">How it works</a>
+    <a href="../prices/">Prices</a>
+    <a href="../lives/">Who lives in one</a>
+  </nav>
+  <a class="fold-button small" href="../start/">Start a home</a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../homes/">Homes</a>
+    <a href="../design/">Design yours</a>
+    <a href="../lot/">Will it fit?</a>
+    <a href="../how/">How it works</a>
+    <a href="../prices/">Prices</a>
+    <a href="../lives/">Who lives in one</a>
+    <a href="../questions/">Questions</a>
+    <a href="../start/">Start a home</a>
+  </nav>
+</div>
+
+    <main id="main">
+      <section class="office">
+        <header class="office-top">
+          <div>
+            <h1 class="big">The office</h1>
+            <p class="lead office-sum"></p>
+          </div>
+          <p class="note">
+            A working demo for a builder, with sample people. Everything stays in this browser.
+            <button class="plain" type="button" id="reset">Start over</button>
+          </p>
+        </header>
+        <section class="office-call" aria-labelledby="call-title">
+          <h2 class="mid" id="call-title">Call these first</h2>
+          <ol class="calls"></ol>
+        </section>
+        <section class="office-line" aria-labelledby="line-title">
+          <div class="line-words">
+            <h2 class="mid" id="line-title">The factory floor</h2>
+            <p class="line-say"></p>
+          </div>
+          <ol class="slots"></ol>
+        </section>
+        <section aria-labelledby="all-title">
+          <h2 class="mid" id="all-title">Everyone</h2>
+          <div class="people"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="foot">
+  <p class="foot-line">Go and stand in your backyard. Now picture it.</p>
+  <div class="foot-row">
+    <a class="fold-button dark-b" href="../lot/">Check if it fits</a>
+    <a class="plain" href="../design/">Design a home</a>
+  </div>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="../homes/">Homes</a><a href="../design/">Design yours</a
+    ><a href="../lot/">Will it fit?</a><a href="../how/">How it works</a
+    ><a href="../prices/">Prices</a><a href="../lives/">Who lives in one</a
+    ><a href="../questions/">Questions</a><a href="../start/">Start a home</a
+    ><a href="../office/">For the builder: the office</a>
+  </nav>
+  <p class="foot-small">
+    <strong>Concept website.</strong> Fourfold is not a real company. Prices and people are samples,
+    and every picture is a 3D render. A real California builder shows its contractor license number
+    here.
+  </p>
+</footer>
+<div class="reach" data-reach>
+  <a href="../design/">Design yours</a>
+  <a href="../lot/">Check if it fits</a>
+</div>
+
+    <dialog class="who" aria-labelledby="who-name"><div class="who-in"></div></dialog>
+  </body>
+</html>

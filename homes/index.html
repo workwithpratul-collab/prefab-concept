@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F3CB45" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/prefab-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A cedar backyard home with a yellow front door" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "homes",
+    "design",
+    "lot",
+    "how",
+    "prices",
+    "lives",
+    "questions",
+    "start",
+    "office",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>Homes | Fourfold (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/familjen-grotesk-latin-wght-normal-CfZa4wxB.woff2">
+    <meta
+      name="description"
+      content="Three prefab backyard homes: 392, 560 and 756 square feet, with floor plans and all-in sample prices."
+    />
+    <script type="module" crossorigin src="../assets/bill-CoRC11Yp.js"></script>
+    <script type="module" crossorigin src="../assets/page-D6Ln-Pck.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/bill-7E7OAhZc.css">
+    <link rel="stylesheet" crossorigin href="../assets/page-C1OWJDI-.css">
+  </head>
+  <body data-at="homes">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../"
+    ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="m1" d="M3 14 16 3l13 11v15H3Z" />
+      <path class="m2" d="M16 3v26H3V14Z" /></svg
+    ><span>Fourfold</span></a
+  >
+  <nav class="nav" aria-label="Main">
+    <a href="../homes/" aria-current="page">Homes</a>
+    <a href="../design/">Design yours</a>
+    <a href="../lot/">Will it fit?</a>
+    <a href="../how/">How it works</a>
+    <a href="../prices/">Prices</a>
+    <a href="../lives/">Who lives in one</a>
+  </nav>
+  <a class="fold-button small" href="../start/">Start a home</a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../homes/" aria-current="page">Homes</a>
+    <a href="../design/">Design yours</a>
+    <a href="../lot/">Will it fit?</a>
+    <a href="../how/">How it works</a>
+    <a href="../prices/">Prices</a>
+    <a href="../lives/">Who lives in one</a>
+    <a href="../questions/">Questions</a>
+    <a href="../start/">Start a home</a>
+  </nav>
+</div>
+
+    <main id="main">
+      <section class="head">
+        <h1 class="huge">One home, three lengths.</h1>
+        <p class="lead">
+          The kitchen, the big window and the yellow door never change. The quiet end gets longer.
+        </p>
+      </section>
+      <section class="model" id="studio">
+        <div class="model-pic">
+          <img
+            src="../room/m1.webp"
+            srcset="../room/m1-m.webp 1080w, ../room/m1.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="A black home at the end of a lawn, with a deck and a lemon tree"
+            width="1920"
+            height="1200"
+            loading="eager"
+          /><img
+            class="model-top"
+            src="../top/1.webp"
+            srcset="../top/1-m.webp 1080w, ../top/1.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="28 ft: kitchen and living along the glass, bathroom at the end"
+            width="1920"
+            height="1200"
+            loading="lazy"
+          /><button class="fold-button sun model-flip" type="button" aria-pressed="false">
+            Take the roof off
+          </button>
+        </div>
+        <div class="model-words">
+          <h2 class="big">Fourfold 28</h2>
+          <p class="lead">One bright room with a real kitchen and a proper bathroom.</p>
+          <dl class="model-facts">
+            <div>
+              <dt>Inside</dt>
+              <dd class="num">392 sq ft</dd>
+            </div>
+            <div>
+              <dt>Rooms</dt>
+              <dd>Studio, 1 bath</dd>
+            </div>
+            <div>
+              <dt>All-in, from</dt>
+              <dd class="num">$198,000</dd>
+            </div>
+          </dl>
+          <p>Good for: a studio to work in, a place for guests, a first rental.</p>
+          <p class="acts">
+            <a class="fold-button" href="../design/#28-cedar">Design this one</a
+            ><a class="plain" href="../lot/#28">Will it fit?</a>
+          </p>
+        </div>
+      </section>
+      <section class="model" id="one">
+        <div class="model-pic">
+          <img
+            src="../room/m2.webp"
+            srcset="../room/m2-m.webp 1080w, ../room/m2.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="A cedar home in evening sun"
+            width="1920"
+            height="1200"
+            loading="lazy"
+          /><img
+            class="model-top"
+            src="../top/2.webp"
+            srcset="../top/2-m.webp 1080w, ../top/2.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="40 ft: living and kitchen, bathroom in the middle, bedroom at the quiet end"
+            width="1920"
+            height="1200"
+            loading="lazy"
+          /><button class="fold-button sun model-flip" type="button" aria-pressed="false">
+            Take the roof off
+          </button>
+        </div>
+        <div class="model-words">
+          <h2 class="big">Fourfold 40</h2>
+          <p class="lead">The same front room, with a bedroom behind a door that closes.</p>
+          <dl class="model-facts">
+            <div>
+              <dt>Inside</dt>
+              <dd class="num">560 sq ft</dd>
+            </div>
+            <div>
+              <dt>Rooms</dt>
+              <dd>1 bedroom, 1 bath</dd>
+            </div>
+            <div>
+              <dt>All-in, from</dt>
+              <dd class="num">$245,000</dd>
+            </div>
+          </dl>
+          <p>Good for: parents who want to be near, but not in the next room.</p>
+          <p class="acts">
+            <a class="fold-button" href="../design/#40-cedar">Design this one</a
+            ><a class="plain" href="../lot/#40">Will it fit?</a>
+          </p>
+        </div>
+      </section>
+      <section class="model" id="two">
+        <div class="model-pic">
+          <img
+            src="../room/m3.webp"
+            srcset="../room/m3-m.webp 1080w, ../room/m3.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="A long white home behind a green lawn"
+            width="1920"
+            height="1200"
+            loading="lazy"
+          /><img
+            class="model-top"
+            src="../top/3.webp"
+            srcset="../top/3-m.webp 1080w, ../top/3.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="54 ft: living and kitchen, bathroom, then two bedrooms"
+            width="1920"
+            height="1200"
+            loading="lazy"
+          /><button class="fold-button sun model-flip" type="button" aria-pressed="false">
+            Take the roof off
+          </button>
+        </div>
+        <div class="model-words">
+          <h2 class="big">Fourfold 54</h2>
+          <p class="lead">Two bedrooms at the quiet end. Still one piece, still one morning.</p>
+          <dl class="model-facts">
+            <div>
+              <dt>Inside</dt>
+              <dd class="num">756 sq ft</dd>
+            </div>
+            <div>
+              <dt>Rooms</dt>
+              <dd>2 bedrooms, 1 bath</dd>
+            </div>
+            <div>
+              <dt>All-in, from</dt>
+              <dd class="num">$299,500</dd>
+            </div>
+          </dl>
+          <p>Good for: a small family, or a rental with room for a desk.</p>
+          <p class="acts">
+            <a class="fold-button" href="../design/#54-cedar">Design this one</a
+            ><a class="plain" href="../lot/#54">Will it fit?</a>
+          </p>
+        </div>
+      </section>
+      <section class="block two">
+        <h2 class="mid">Every home comes with</h2>
+        <ul class="gets">
+          <li>Kitchen with cooktop, sink, fridge and open shelves</li>
+          <li>Walk-in shower, vanity and heated mirror</li>
+          <li>Heat pump for warm and cool air</li>
+          <li>Triple-pane glass with a full-height slider</li>
+          <li>Oak floors and real plaster walls</li>
+          <li>Metal roof, ready for solar</li>
+          <li>Cedar deck off the living room</li>
+        </ul>
+      </section>
+    </main>
+    <footer class="foot">
+  <p class="foot-line">Go and stand in your backyard. Now picture it.</p>
+  <div class="foot-row">
+    <a class="fold-button dark-b" href="../lot/">Check if it fits</a>
+    <a class="plain" href="../design/">Design a home</a>
+  </div>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="../homes/">Homes</a><a href="../design/">Design yours</a
+    ><a href="../lot/">Will it fit?</a><a href="../how/">How it works</a
+    ><a href="../prices/">Prices</a><a href="../lives/">Who lives in one</a
+    ><a href="../questions/">Questions</a><a href="../start/">Start a home</a
+    ><a href="../office/">For the builder: the office</a>
+  </nav>
+  <p class="foot-small">
+    <strong>Concept website.</strong> Fourfold is not a real company. Prices and people are samples,
+    and every picture is a 3D render. A real California builder shows its contractor license number
+    here.
+  </p>
+</footer>
+<div class="reach" data-reach>
+  <a href="../design/">Design yours</a>
+  <a href="../lot/">Check if it fits</a>
+</div>
+
+  </body>
+</html>

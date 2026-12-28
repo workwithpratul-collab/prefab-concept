@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F3CB45" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/prefab-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A cedar backyard home with a yellow front door" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "homes",
+    "design",
+    "lot",
+    "how",
+    "prices",
+    "lives",
+    "questions",
+    "start",
+    "office",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>Start a home | Fourfold (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/familjen-grotesk-latin-wght-normal-CfZa4wxB.woff2">
+    <meta
+      name="description"
+      content="Four short steps. We visit, measure and give you one fixed price."
+    />
+    <script type="module" crossorigin src="../assets/bill-CoRC11Yp.js"></script>
+    <script type="module" crossorigin src="../assets/page-D6Ln-Pck.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/bill-7E7OAhZc.css">
+    <link rel="stylesheet" crossorigin href="../assets/page-C1OWJDI-.css">
+  </head>
+  <body data-at="start">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../"
+    ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="m1" d="M3 14 16 3l13 11v15H3Z" />
+      <path class="m2" d="M16 3v26H3V14Z" /></svg
+    ><span>Fourfold</span></a
+  >
+  <nav class="nav" aria-label="Main">
+    <a href="../homes/">Homes</a>
+    <a href="../design/">Design yours</a>
+    <a href="../lot/">Will it fit?</a>
+    <a href="../how/">How it works</a>
+    <a href="../prices/">Prices</a>
+    <a href="../lives/">Who lives in one</a>
+  </nav>
+  <a class="fold-button small" href="../start/" aria-current="page">Start a home</a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../homes/">Homes</a>
+    <a href="../design/">Design yours</a>
+    <a href="../lot/">Will it fit?</a>
+    <a href="../how/">How it works</a>
+    <a href="../prices/">Prices</a>
+    <a href="../lives/">Who lives in one</a>
+    <a href="../questions/">Questions</a>
+    <a href="../start/" aria-current="page">Start a home</a>
+  </nav>
+</div>
+
+    <main id="main">
+      <section class="start">
+        <form class="start-form" novalidate>
+          <h1 class="big">Start with a visit.</h1>
+          <p class="lead start-lead">
+            It is free and takes an hour. We measure, look for pipes and wires, and give you one
+            fixed price.
+          </p>
+          <div class="folds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="start-at" aria-live="polite"></p>
+          <fieldset class="q" data-q="who">
+            <legend class="mid" tabindex="-1">Who is it for?</legend>
+            <div class="tiles"></div>
+          </fieldset>
+          <fieldset class="q" data-q="when" hidden>
+            <legend class="mid" tabindex="-1">When would you like it?</legend>
+            <div class="lines"></div>
+          </fieldset>
+          <fieldset class="q" data-q="house" hidden>
+            <legend class="mid" tabindex="-1">Two things we always ask</legend>
+            <fieldset class="sub-q">
+              <legend class="legend">The house it goes behind</legend>
+              <div class="picks" data-pick="own"></div>
+            </fieldset>
+            <fieldset class="sub-q">
+              <legend class="legend">Paying with</legend>
+              <div class="picks" data-pick="pay"></div>
+            </fieldset>
+            <p class="hint note" aria-live="polite"></p>
+            <button class="fold-button" type="button" data-next>Carry on</button>
+          </fieldset>
+          <fieldset class="q" data-q="you" hidden>
+            <legend class="mid" tabindex="-1">Where, and who are you?</legend>
+            <div class="field">
+              <label for="s-address">Address of the yard</label
+              ><input id="s-address" name="address" autocomplete="street-address" />
+              <p class="oops" id="e-address"></p>
+            </div>
+            <div class="field">
+              <label for="s-name">Your name</label
+              ><input id="s-name" name="name" autocomplete="name" />
+              <p class="oops" id="e-name"></p>
+            </div>
+            <div class="field">
+              <label for="s-email">Email</label
+              ><input id="s-email" name="email" type="email" autocomplete="email" />
+              <p class="oops" id="e-email"></p>
+            </div>
+            <div class="field">
+              <label for="s-phone">Mobile number <span class="soft">(optional)</span></label
+              ><input id="s-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" />
+              <p class="oops" id="e-phone"></p>
+            </div>
+            <button class="fold-button" type="submit">Ask for a visit</button>
+            <p class="note">
+              If you leave a number you agree that we may call or text about this visit. Reply STOP
+              and the texts end. This is a concept site, so what you type stays in this browser and
+              is sent to nobody.
+            </p>
+          </fieldset>
+          <button class="plain start-back" type="button">Back</button>
+        </form>
+        <aside class="sheet" aria-label="Your design">
+          <div class="sheet-pic"></div>
+          <h2 class="mid"></h2>
+          <p class="sheet-line"></p>
+          <p class="sheet-fits" hidden></p>
+          <div class="bill" data-sheet></div>
+          <p class="acts">
+            <a class="plain sheet-edit" href="../design/">Change it</a
+            ><button class="plain sheet-print" type="button">Print this page</button>
+          </p>
+        </aside>
+      </section>
+      <section class="thanks" hidden>
+        <video class="thanks-film" muted playsinline preload="none" aria-hidden="true"></video>
+        <h2 class="huge" tabindex="-1">Put the kettle on.</h2>
+        <ol class="rows thanks-next">
+          <li>
+            <h3>Within a day</h3>
+            <p>We call to pick a time, evenings and Saturdays included.</p>
+          </li>
+          <li>
+            <h3>Before the visit</h3>
+            <p>We look up your lot, so the hour in your yard is spent on the yard.</p>
+          </li>
+          <li>
+            <h3>Two days after</h3>
+            <p>One fixed price in writing, or an honest no. Neither costs anything.</p>
+          </li>
+        </ol>
+        <p class="acts">
+          <a class="fold-button thanks-design" href="../design/">Back to your design</a
+          ><a class="plain" href="../prices/#pay">Ways to pay for it</a>
+        </p>
+        <p class="note">
+          You build homes like these?
+          <a href="../office/">See this enquiry arrive in the office</a>.
+        </p>
+      </section>
+    </main>
+    <footer class="foot">
+  <p class="foot-line">Go and stand in your backyard. Now picture it.</p>
+  <div class="foot-row">
+    <a class="fold-button dark-b" href="../lot/">Check if it fits</a>
+    <a class="plain" href="../design/">Design a home</a>
+  </div>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="../homes/">Homes</a><a href="../design/">Design yours</a
+    ><a href="../lot/">Will it fit?</a><a href="../how/">How it works</a
+    ><a href="../prices/">Prices</a><a href="../lives/">Who lives in one</a
+    ><a href="../questions/">Questions</a><a href="../start/">Start a home</a
+    ><a href="../office/">For the builder: the office</a>
+  </nav>
+  <p class="foot-small">
+    <strong>Concept website.</strong> Fourfold is not a real company. Prices and people are samples,
+    and every picture is a 3D render. A real California builder shows its contractor license number
+    here.
+  </p>
+</footer>
+<div class="reach" data-reach>
+  <a href="../design/">Design yours</a>
+  <a href="../lot/">Check if it fits</a>
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F3CB45" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/prefab-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A cedar backyard home with a yellow front door" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "homes",
+    "design",
+    "lot",
+    "how",
+    "prices",
+    "lives",
+    "questions",
+    "start",
+    "office",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>Will it fit? | Fourfold (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/familjen-grotesk-latin-wght-normal-CfZa4wxB.woff2">
+    <meta
+      name="description"
+      content="Draw your yard in feet and move a home around in it. See at once if it clears the fences and your house."
+    />
+    <script type="module" crossorigin src="../assets/bill-CoRC11Yp.js"></script>
+    <script type="module" crossorigin src="../assets/page-D6Ln-Pck.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/bill-7E7OAhZc.css">
+    <link rel="stylesheet" crossorigin href="../assets/page-C1OWJDI-.css">
+  </head>
+  <body data-at="lot">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../"
+    ><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="m1" d="M3 14 16 3l13 11v15H3Z" />
+      <path class="m2" d="M16 3v26H3V14Z" /></svg
+    ><span>Fourfold</span></a
+  >
+  <nav class="nav" aria-label="Main">
+    <a href="../homes/">Homes</a>
+    <a href="../design/">Design yours</a>
+    <a href="../lot/" aria-current="page">Will it fit?</a>
+    <a href="../how/">How it works</a>
+    <a href="../prices/">Prices</a>
+    <a href="../lives/">Who lives in one</a>
+  </nav>
+  <a class="fold-button small" href="../start/">Start a home</a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../homes/">Homes</a>
+    <a href="../design/">Design yours</a>
+    <a href="../lot/" aria-current="page">Will it fit?</a>
+    <a href="../how/">How it works</a>
+    <a href="../prices/">Prices</a>
+    <a href="../lives/">Who lives in one</a>
+    <a href="../questions/">Questions</a>
+    <a href="../start/">Start a home</a>
+  </nav>
+</div>
+
+    <main id="main">
+      <section class="lot">
+        <div class="lot-side">
+          <div class="lot-head">
+            <h1 class="big">Will it fit?</h1>
+            <p>Pick the lot closest to yours, then drag the yellow home. Arrow keys move it too.</p>
+          </div>
+          <form class="lot-form" aria-label="Your lot">
+            <div class="l-lots" role="group" aria-label="Common lots"></div>
+            <label class="slide"
+              ><span>Lot width <strong class="num" data-for="width"></strong></span
+              ><input type="range" name="width" min="30" max="120" value="60"
+            /></label>
+            <label class="slide"
+              ><span>Lot depth <strong class="num" data-for="depth"></strong></span
+              ><input type="range" name="depth" min="70" max="200" value="130"
+            /></label>
+            <label class="slide"
+              ><span
+                >Front of house to back of house
+                <strong class="num" data-for="house"></strong></span
+              ><input type="range" name="house" min="20" max="70" value="38"
+            /></label>
+            <fieldset>
+              <legend class="legend">Home</legend>
+              <div class="picks three l-feet"></div>
+            </fieldset>
+            <p class="acts">
+              <button class="fold-button small l-turn" type="button">Turn it</button
+              ><button class="plain l-best" type="button">Find the best spot</button>
+            </p>
+          </form>
+        </div>
+        <div class="lot-map">
+          <svg
+            role="group"
+            aria-label="Your lot from above"
+            preserveAspectRatio="xMidYMid meet"
+          ></svg>
+        </div>
+        <div class="lot-out" aria-live="polite">
+          <p class="lot-yes mid"></p>
+          <p class="lot-why"></p>
+          <a class="fold-button l-go" href="../start/">Have someone check it</a>
+        </div>
+      </section>
+      <section class="block two">
+        <h2 class="mid">The rules, in plain words</h2>
+        <dl class="rows">
+          <div>
+            <dt>4 feet</dt>
+            <dd>The most a California city can ask you to leave at the sides and the back.</dd>
+          </div>
+          <div>
+            <dt>800 sq ft</dt>
+            <dd>
+              A detached home up to this size has to be allowed, even where local rules are tighter.
+            </dd>
+          </div>
+          <div>
+            <dt>16 feet</dt>
+            <dd>The height a city must allow for a separate home. Ours are under 15.</dd>
+          </div>
+          <div>
+            <dt>60 days</dt>
+            <dd>How long a city has to say yes or no to a complete application.</dd>
+          </div>
+          <div>
+            <dt>6 feet to your house</dt>
+            <dd>Our own rule of thumb for this drawing. Fire rules decide the real gap.</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="block tight">
+        <p class="source">
+          From the
+          <a
+            href="https://www.hcd.ca.gov/sites/default/files/docs/policy-and-research/ADU-Handbook-Update.pdf"
+            >California ADU Handbook, March 2026</a
+          >
+          and
+          <a href="https://snapadu.com/california-adu-regulations-zoning/"
+            >SnapADU's summary of state law</a
+          >. Slopes, easements, trees and pipes can change the answer, so this is a first look and
+          not a permit.
+        </p>
+      </section>
+    </main>
+    <footer class="foot">
+  <p class="foot-line">Go and stand in your backyard. Now picture it.</p>
+  <div class="foot-row">
+    <a class="fold-button dark-b" href="../lot/">Check if it fits</a>
+    <a class="plain" href="../design/">Design a home</a>
+  </div>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="../homes/">Homes</a><a href="../design/">Design yours</a
+    ><a href="../lot/">Will it fit?</a><a href="../how/">How it works</a
+    ><a href="../prices/">Prices</a><a href="../lives/">Who lives in one</a
+    ><a href="../questions/">Questions</a><a href="../start/">Start a home</a
+    ><a href="../office/">For the builder: the office</a>
+  </nav>
+  <p class="foot-small">
+    <strong>Concept website.</strong> Fourfold is not a real company. Prices and people are samples,
+    and every picture is a 3D render. A real California builder shows its contractor license number
+    here.
+  </p>
+</footer>
+<div class="reach" data-reach>
+  <a href="../design/">Design yours</a>
+  <a href="../lot/">Check if it fits</a>
+</div>
+
+  </body>
+</html>
