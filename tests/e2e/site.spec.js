@@ -11,6 +11,7 @@ const PAGES = [
   "lives/",
   "questions/",
   "start/",
+  "office/",
 ];
 
 /** @param {import("@playwright/test").Page} page @param {string} url */
@@ -71,16 +72,21 @@ test("the home grows by keyboard and by button", async ({ page }) => {
   await expect(page.locator('[data-f="area"]')).toHaveText("560 sq ft");
 });
 
-test("the roof comes off and a room can be visited", async ({ page }) => {
+test("the roof comes off and a room can be visited", async ({ page, isMobile }) => {
   await visit(page, "");
   await page.waitForTimeout(900);
-  await through(page, "#inside", 0.92);
+  if (isMobile) {
+    await through(page, "#inside", 0);
+    await page.getByRole("button", { name: "Take the roof off" }).click();
+  } else await through(page, "#inside", 0.92);
   const room = page.getByRole("button", { name: "Bedroom" });
   await expect(room).toBeVisible();
   await page.waitForTimeout(900);
   await room.click();
   const box = page.getByRole("dialog", { name: "Inside the home" });
   await expect(box).toContainText("queen bed");
+  await box.getByRole("button", { name: "Next: living room" }).click();
+  await expect(box).toContainText("faces the garden");
   await page.keyboard.press("Escape");
   await expect(box).toBeHidden();
   await expect(room).toBeFocused();
@@ -95,16 +101,82 @@ test("a design changes the price, travels in the link and arrives on the last pa
   await page.getByRole("checkbox", { name: /Solar roof/ }).check();
   await expect(page.locator(".design-price")).toHaveText("$212,500");
   await expect(page).toHaveURL(/#28-sage-solar$/);
-  await page.getByRole("link", { name: "Send me this design" }).click();
+  await page.getByRole("link", { name: "Start with this one" }).click();
   await expect(page.getByRole("heading", { name: "Fourfold 28 in sage" })).toBeVisible();
   await expect(page.locator(".sheet-line")).toContainText("Solar roof");
+  await page.locator(".tiles label", { hasText: "My parents" }).click();
+  await page.locator(".lines label", { hasText: "As soon as possible" }).click();
+  await page.locator(".picks label", { hasText: "I own it" }).click();
+  await page.locator(".picks label", { hasText: "Savings" }).click();
+  await expect(page.locator(".hint")).toContainText("stages");
+  await page.getByRole("button", { name: "Carry on" }).click();
   await page.getByRole("button", { name: "Ask for a visit" }).click();
   await expect(page.getByLabel("Address of the yard")).toBeFocused();
   await page.getByLabel("Address of the yard").fill("12 Orchard Way, Alder City");
   await page.getByLabel("Your name").fill("Test Person");
   await page.getByLabel("Email").fill("test@example.com");
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await page.getByRole("button", { name: "Carry on" }).click();
+  await expect(page.getByLabel("Your name")).toHaveValue("Test Person");
   await page.getByRole("button", { name: "Ask for a visit" }).click();
   await expect(page.getByRole("heading", { name: "Put the kettle on." })).toBeFocused();
+  await page.getByRole("link", { name: "See this enquiry arrive in the office" }).click();
+  const call = page.locator(".calls li", { hasText: "Test Person" });
+  await expect(call).toContainText("Ready");
+  await expect(call).toContainText("Fourfold 28, sage");
+  await call.getByRole("button").click();
+  const card = page.getByRole("dialog", { name: "Test Person" });
+  await expect(card).toContainText("12 Orchard Way");
+  await card.getByLabel("Where it stands").selectOption("factory");
+  await card.getByRole("button", { name: "Close" }).click();
+  await expect(page.locator(".slots .in", { hasText: "Test Person" })).toBeVisible();
+});
+
+test("the four steps can be answered from the keyboard", async ({ page }) => {
+  await visit(page, "start/");
+  await page.getByRole("radio", { name: "To rent out" }).focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("radio", { name: "Within a year" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Step 3 of 4")).toBeVisible();
+  await expect(page.getByRole("radio", { name: "A loan" })).toBeVisible();
+});
+
+test("the yard's answer and the chosen finish travel to the last page", async ({ page }) => {
+  await visit(page, "design/#40-sage");
+  await expect(page.locator(".design-price")).toHaveText("$246,000");
+  await page.goto("/lot/");
+  await expect(page.locator(".lot-yes")).toHaveText("It fits.");
+  await page.waitForTimeout(900);
+  await page.getByRole("link", { name: "Have someone check it" }).click();
+  await expect(page.getByRole("heading", { name: "Fourfold 40 in sage" })).toBeVisible();
+  await expect(page.locator(".sheet-fits")).toContainText("60 by 130 ft yard");
+});
+
+test("night falls over the landing picture and goes again", async ({ page }) => {
+  await visit(page, "");
+  await expect(page.locator("#arrive")).toHaveClass(/real/, { timeout: 8000 });
+  const b = page.getByRole("button", { name: "See it at night" });
+  await b.click();
+  await expect(b).toHaveAttribute("aria-pressed", "true");
+  await expect(b).toBeEnabled({ timeout: 8000 });
+  await b.click();
+  await expect(b).toHaveAttribute("aria-pressed", "false");
+});
+
+test("on a phone delivery morning plays, pauses and can be dragged", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "a wide screen keeps the scroll scene");
+  await visit(page, "");
+  await page.waitForTimeout(800);
+  await through(page, "#crane", 0);
+  const clock = page.getByRole("slider", { name: "Time of the morning" });
+  await page.getByRole("button", { name: "Pause" }).click();
+  await clock.fill("50");
+  await expect(page.locator(".crane-time")).toHaveText("8:50");
+  await expect(clock).toHaveAttribute("aria-valuetext", /Over your own roof/);
+  await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
+  const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+  expect(screens).toBeLessThan(11);
 });
 
 test("the yard says yes, then no at the fence, then turns the home", async ({ page }) => {

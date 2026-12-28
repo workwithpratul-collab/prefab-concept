@@ -7,6 +7,16 @@
       name="description"
       content="A concept website for prefab backyard homes: pick a length, take the roof off, check your lot and see one all-in price."
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HomeAndConstructionBusiness",
+        "name": "Fourfold (concept, not a real company)",
+        "description": "Prefab backyard homes, delivered finished by crane.",
+        "areaServed": "California",
+        "priceRange": "From $198,000"
+      }
+    </script>
     <script>
       try {
         if (sessionStorage.seen || matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -33,7 +43,13 @@
               <a class="fold-button" href="./lot/">Check if it fits</a
               ><a class="plain" href="./design/">Design yours</a>
             </p>
+            <p class="arrive-from">
+              From <strong class="num">$198,000</strong>, crane and permits included.
+            </p>
           </div>
+          <button class="dusk" type="button" aria-pressed="false">
+            <i aria-hidden="true"></i><span>See it at night</span>
+          </button>
           <p class="arrive-note">Concept website. Every picture is a 3D render.</p>
         </div>
       </section>
@@ -127,6 +143,8 @@
       <section class="fit">
         <img
           src="./room/backyard.webp"
+          srcset="./room/backyard-m.webp 1080w, ./room/backyard.webp 1920w"
+          sizes="(max-width: 60rem) 92vw, 1600px"
           alt="A sage green home at the edge of a lawn in evening sun"
           width="1920"
           height="1200"
@@ -141,6 +159,32 @@
           <a class="fold-button" href="./lot/">Draw my yard</a>
         </div>
       </section>
+      <section class="block two ask-short" aria-labelledby="ask-title">
+        <div class="stack">
+          <h2 class="mid" id="ask-title">What people ask before they start</h2>
+          <p><a class="plain" href="./questions/">All the questions</a></p>
+        </div>
+        <dl class="rows">
+          <div>
+            <dt>How do people pay for it?</dt>
+            <dd>
+              Mostly by borrowing against the house they already own.
+              <a href="./prices/#pay">Four common ways</a>, with the catch in each.
+            </dd>
+          </div>
+          <div>
+            <dt>Can my city say no?</dt>
+            <dd>
+              California cities must allow one on most house lots, and have 60 days to answer a
+              complete application.
+            </dd>
+          </div>
+          <div>
+            <dt>How long does it take?</dt>
+            <dd>About eight months from our first visit, and one morning with a crane.</dd>
+          </div>
+        </dl>
+      </section>
     </main>
     <!-- end -->
     <dialog class="look" aria-label="Inside the home">
@@ -148,7 +192,10 @@
       <div class="look-bar">
         <h2 class="sub"></h2>
         <p></p>
-        <button class="fold-button sun" type="button">Back to the plan</button>
+        <div class="acts">
+          <button class="fold-button sun look-next" type="button"></button
+          ><button class="plain look-back" type="button">Back to the plan</button>
+        </div>
       </div>
     </dialog>
     <script type="module" src="/src/home.js"></script>

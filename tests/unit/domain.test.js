@@ -64,3 +64,38 @@ describe("lot", () => {
     expect(size({ turned: true, feet: 40 })).toEqual({ w: 14, d: 40 });
   });
 });
+
+import {
+  ask,
+  callList,
+  fit,
+  line,
+  samples as people,
+  SLOTS,
+  summary,
+} from "../../src/domain/leads.js";
+describe("the office", () => {
+  const now = 1e12;
+  const all = people(now);
+  it("calls the readiest person first, and says why", () => {
+    const list = callList(all);
+    expect(list[0].name).toContain("Imogen");
+    expect(fit(list[0]).level).toBe("ready");
+    expect(fit(list[0]).why.length).toBeGreaterThan(2);
+    expect(fit(list[2]).level).toBe("later");
+  });
+  it("never shows less than no room in the factory", () => {
+    const l = line(all);
+    expect(l.free).toBe(SLOTS - l.inside.length - l.next.length);
+    const full = Array.from({ length: 9 }, () => ({
+      ...all[0],
+      stage: /** @type {const} */ ("factory"),
+    }));
+    expect(line(full).free).toBe(0);
+  });
+  it("asks for what the form did not settle", () => {
+    expect(ask({ ...all[0], own: "buying" })).toContain("keys");
+    expect(ask({ ...all[0], fits: undefined })).toContain("yard");
+    expect(summary(all[1])).not.toContain("undefined");
+  });
+});

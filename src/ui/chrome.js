@@ -12,6 +12,7 @@ export function startPage() {
   const button = need(".menu-button");
   // On the first screen the headline stands where the menu would be, so the menu waits until it has gone.
   const title = document.body.dataset.hero === undefined ? null : need("h1");
+  const reach = need("[data-reach]");
   let last = scrollY;
   const onScroll = () => {
     const y = scrollY;
@@ -21,6 +22,10 @@ export function startPage() {
     else if (y <= 24) top.classList.remove("away");
     else if (Math.abs(y - last) > 6) top.classList.toggle("away", y > last && y > 240 && !open);
     if (Math.abs(y - last) > 6) last = y;
+    reach.classList.toggle(
+      "on",
+      y > innerHeight * 0.8 && y < document.body.scrollHeight - innerHeight * 1.7 && !open,
+    );
     top.classList.toggle("solid", y > 24 && y >= end && !open);
   };
   const set = (/** @type {boolean} */ open) => {

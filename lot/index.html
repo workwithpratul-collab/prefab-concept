@@ -13,9 +13,12 @@
     <main id="main">
       <section class="lot">
         <div class="lot-side">
-          <h1 class="big">Will it fit?</h1>
-          <p>Set your yard, then drag the yellow home. Arrow keys move it too.</p>
+          <div class="lot-head">
+            <h1 class="big">Will it fit?</h1>
+            <p>Pick the lot closest to yours, then drag the yellow home. Arrow keys move it too.</p>
+          </div>
           <form class="lot-form" aria-label="Your lot">
+            <div class="l-lots" role="group" aria-label="Common lots"></div>
             <label class="slide"
               ><span>Lot width <strong class="num" data-for="width"></strong></span
               ><input type="range" name="width" min="30" max="120" value="60"

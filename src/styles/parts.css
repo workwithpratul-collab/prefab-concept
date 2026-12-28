@@ -284,3 +284,79 @@
     height: 380vh;
   }
 }
+
+/* The delivery film on a phone */
+.crane[data-mode="tap"] {
+  height: auto;
+}
+.crane[data-mode="tap"] .pin {
+  position: relative;
+  height: auto;
+  display: grid;
+}
+.crane[data-mode="tap"] .pin > video {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  background: var(--leaf-2);
+  height: 66vh;
+  height: 66svh;
+}
+.crane[data-mode="tap"] .crane-now {
+  position: static;
+  width: 100%;
+  min-height: 15.2rem;
+  display: grid;
+  align-content: start;
+  padding: 1.2rem var(--gut) 1.4rem;
+}
+.crane-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.7rem;
+  order: -1;
+  margin-bottom: 0.9rem;
+}
+.crane-play {
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.crane-play::before {
+  content: "";
+  width: 1rem;
+  height: 1.1rem;
+  background: var(--yellow);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.crane-play[data-is="on"]::before {
+  clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%);
+}
+.crane-bar input {
+  --p: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 2.9rem;
+  margin: 0;
+  appearance: none;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 50% / var(--p) 4px no-repeat,
+    linear-gradient(#17291c40, #17291c40) 0 50% / 100% 4px no-repeat;
+}
+.crane-bar input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.9rem;
+  background: var(--ink);
+}
+.crane-bar input::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.9rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}

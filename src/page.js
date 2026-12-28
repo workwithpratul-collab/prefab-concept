@@ -11,6 +11,7 @@ if (at === "design") import("./ui/design.js").then((m) => m.startDesign());
 if (at === "lot") import("./ui/lot.js").then((m) => m.startLot());
 if (at === "prices") import("./ui/prices.js").then((m) => m.startPrices());
 if (at === "start") import("./ui/start.js").then((m) => m.startForm());
+if (at === "office") import("./ui/office.js").then((m) => m.startOffice());
 if (at === "how") import("./ui/crane.js").then((m) => m.startCrane(need("#crane")));
 
 for (const b of all(".model-flip"))

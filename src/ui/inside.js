@@ -1,14 +1,15 @@
-// Scrolling lifts the roof. When it is off, three rooms can be stepped into.
-import { ROOT, shape } from "../config.js";
+// The roof lifts and three rooms can be stepped into. Wide screens lift it by scrolling, phones with one tap.
+import { ROOT, shape, still } from "../config.js";
 import { ROOMS } from "../data/words.js";
 import spots from "../data/rooms.json";
-import { all, clamp, need } from "./dom.js";
+import { all, clamp, el, need } from "./dom.js";
 import { Frames } from "./frames.js";
-import { hold, ScrollTrigger } from "./motion.js";
+import { gsap, hold, ScrollTrigger } from "./motion.js";
 
 /** @param {HTMLElement} root */
 export function startInside(root) {
   const s = shape();
+  root.dataset.mode = s === "t" ? "tap" : "scroll";
   const rooms = need(".rooms", root);
   const place = () => {
     const f = film.fit();
@@ -29,34 +30,73 @@ export function startInside(root) {
     },
   );
   addEventListener("resize", () => requestAnimationFrame(place));
-  ScrollTrigger.create({
-    trigger: root,
-    start: "top top",
-    end: "bottom bottom",
-    onUpdate: (t) => {
-      const p = clamp((t.progress - 0.06) / 0.62);
-      film.at(p);
-      const open = p > 0.97;
-      root.classList.toggle("open", open);
-      rooms.inert = !open;
-    },
-  });
+  const show = (/** @type {number} */ p) => {
+    film.at(p);
+    const open = p > 0.97;
+    root.classList.toggle("open", open);
+    rooms.inert = !open;
+  };
+  if (s === "d")
+    ScrollTrigger.create({
+      trigger: root,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (t) => show(clamp((t.progress - 0.06) / 0.62)),
+    });
+  else {
+    const v = { p: 0 };
+    let off = false;
+    const b = el("button", "fold-button sun lift", "Take the roof off");
+    b.type = "button";
+    b.addEventListener("click", () => {
+      off = !off;
+      b.textContent = off ? "Put the roof back" : "Take the roof off";
+      gsap.to(v, {
+        p: off ? 1 : 0,
+        duration: still ? 0 : 2.1,
+        ease: "power2.inOut",
+        overwrite: true,
+        onUpdate: () => show(v.p),
+      });
+    });
+    need(".pin", root).append(b);
+  }
 
   const box = /** @type {HTMLDialogElement} */ (need("dialog.look"));
   const pic = /** @type {HTMLImageElement} */ (need("img", box));
+  const names = /** @type {(keyof typeof ROOMS)[]} */ (Object.keys(ROOMS));
+  const next = need(".look-next", box);
+  /** @param {keyof typeof ROOMS} id */
+  const enter = (id) => {
+    const r = ROOMS[id];
+    pic.src = `${ROOT}room/${id}.webp`;
+    pic.alt = r.alt;
+    need("h2", box).textContent = r.name;
+    need("p", box).textContent = r.text;
+    const after = names[(names.indexOf(id) + 1) % names.length];
+    next.textContent = `Next: ${ROOMS[after].name.toLowerCase()}`;
+    next.dataset.room = after;
+  };
+  next.addEventListener("click", () => {
+    enter(/** @type {keyof typeof ROOMS} */ (next.dataset.room));
+    if (!still)
+      pic.animate(
+        [
+          { opacity: 0.2, scale: 1.08 },
+          { opacity: 1, scale: 1 },
+        ],
+        520,
+      );
+  });
   for (const b of all(".room", rooms))
     b.addEventListener("click", () => {
-      const r = ROOMS[/** @type {keyof typeof ROOMS} */ (b.dataset.room)];
       const at = b.getBoundingClientRect();
       box.style.setProperty("--x", `${at.x + at.width / 2}px`);
       box.style.setProperty("--y", `${at.y + at.height / 2}px`);
-      pic.src = `${ROOT}room/${b.dataset.room}.webp`;
-      pic.alt = r.alt;
-      need("h2", box).textContent = r.name;
-      need("p", box).textContent = r.text;
+      enter(/** @type {keyof typeof ROOMS} */ (b.dataset.room));
       box.showModal();
       hold(true);
     });
-  need("button", box).addEventListener("click", () => box.close());
+  need(".look-back", box).addEventListener("click", () => box.close());
   box.addEventListener("close", () => hold(false));
 }

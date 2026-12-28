@@ -11,7 +11,10 @@ export async function startArrive(root) {
   root.dataset.shape = s;
   const dir = `${ROOT}home/${s}/`;
   const real = picture(`${dir}land.webp`);
+  /** @type {Blend|null} */
+  let live = null;
   const done = () => {
+    dusk(root, dir, () => live);
     root.classList.add("real");
     html.classList.add("shown");
     try {
@@ -31,6 +34,7 @@ export async function startArrive(root) {
     canvas.replaceWith(i);
     return done();
   }
+  live = view;
   if (html.classList.contains("seen") || scrollY > 40) {
     view.put("a", await real);
     return done();
@@ -63,4 +67,31 @@ export async function startArrive(root) {
   html.classList.add("shown");
   await view.lay(r, still ? 0 : 2.4, "power2.inOut");
   done();
+}
+
+/** Day and night, spreading out from the house. @param {HTMLElement} root @param {string} dir @param {()=>Blend|null} get */
+function dusk(root, dir, get) {
+  const b = /** @type {HTMLButtonElement} */ (need(".dusk", root));
+  let night = false;
+  b.addEventListener("click", async () => {
+    b.disabled = true;
+    try {
+      const [pic, map] = await Promise.all([
+        picture(`${dir}land${night ? "" : "-eve"}.webp`),
+        picture(`${dir}land-map.webp`),
+      ]);
+      night = !night;
+      root.classList.toggle("night", night);
+      document.documentElement.classList.toggle("dark-top", night);
+      b.setAttribute("aria-pressed", String(night));
+      const view = get();
+      if (view) {
+        view.put("m", map);
+        await view.lay(pic, still ? 0 : 1.5, "power2.inOut");
+      } else /** @type {HTMLImageElement} */ (need(".arrive-flat", root)).src = pic.src;
+    } catch {
+      // Without the second picture the first one simply stays.
+    }
+    b.disabled = false;
+  });
 }

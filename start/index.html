@@ -5,7 +5,7 @@
     <title>Start a home | Fourfold (concept)</title>
     <meta
       name="description"
-      content="Tell us where the yard is. We visit, measure and give you one fixed price."
+      content="Four short steps. We visit, measure and give you one fixed price."
     />
   </head>
   <body data-at="start">
@@ -14,43 +14,69 @@
       <section class="start">
         <form class="start-form" novalidate>
           <h1 class="big">Start with a visit.</h1>
-          <p class="lead">
-            We measure, look for pipes and wires, and give you one fixed price. It takes an hour.
+          <p class="lead start-lead">
+            It is free and takes an hour. We measure, look for pipes and wires, and give you one
+            fixed price.
           </p>
-          <div class="field">
-            <label for="s-address">Address of the yard</label
-            ><input id="s-address" name="address" autocomplete="street-address" />
-            <p class="oops" id="e-address"></p>
-          </div>
-          <div class="field">
-            <label for="s-name">Your name</label
-            ><input id="s-name" name="name" autocomplete="name" />
-            <p class="oops" id="e-name"></p>
-          </div>
-          <div class="field">
-            <label for="s-email">Email</label
-            ><input id="s-email" name="email" type="email" autocomplete="email" />
-            <p class="oops" id="e-email"></p>
-          </div>
-          <div class="field">
-            <label for="s-who">Who is it for?</label
-            ><select id="s-who" name="who">
-              <option>Parents</option>
-              <option>Myself, to work in</option>
-              <option>To rent out</option>
-              <option>Guests</option>
-              <option>Not sure yet</option>
-            </select>
-          </div>
-          <button class="fold-button" type="submit">Ask for a visit</button>
-          <p class="note">
-            This is a concept site. What you type stays on this page and is sent to nobody.
-          </p>
+          <div class="folds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="start-at" aria-live="polite"></p>
+          <fieldset class="q" data-q="who">
+            <legend class="mid" tabindex="-1">Who is it for?</legend>
+            <div class="tiles"></div>
+          </fieldset>
+          <fieldset class="q" data-q="when" hidden>
+            <legend class="mid" tabindex="-1">When would you like it?</legend>
+            <div class="lines"></div>
+          </fieldset>
+          <fieldset class="q" data-q="house" hidden>
+            <legend class="mid" tabindex="-1">Two things we always ask</legend>
+            <fieldset class="sub-q">
+              <legend class="legend">The house it goes behind</legend>
+              <div class="picks" data-pick="own"></div>
+            </fieldset>
+            <fieldset class="sub-q">
+              <legend class="legend">Paying with</legend>
+              <div class="picks" data-pick="pay"></div>
+            </fieldset>
+            <p class="hint note" aria-live="polite"></p>
+            <button class="fold-button" type="button" data-next>Carry on</button>
+          </fieldset>
+          <fieldset class="q" data-q="you" hidden>
+            <legend class="mid" tabindex="-1">Where, and who are you?</legend>
+            <div class="field">
+              <label for="s-address">Address of the yard</label
+              ><input id="s-address" name="address" autocomplete="street-address" />
+              <p class="oops" id="e-address"></p>
+            </div>
+            <div class="field">
+              <label for="s-name">Your name</label
+              ><input id="s-name" name="name" autocomplete="name" />
+              <p class="oops" id="e-name"></p>
+            </div>
+            <div class="field">
+              <label for="s-email">Email</label
+              ><input id="s-email" name="email" type="email" autocomplete="email" />
+              <p class="oops" id="e-email"></p>
+            </div>
+            <div class="field">
+              <label for="s-phone">Mobile number <span class="soft">(optional)</span></label
+              ><input id="s-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" />
+              <p class="oops" id="e-phone"></p>
+            </div>
+            <button class="fold-button" type="submit">Ask for a visit</button>
+            <p class="note">
+              If you leave a number you agree that we may call or text about this visit. Reply STOP
+              and the texts end. This is a concept site, so what you type stays in this browser and
+              is sent to nobody.
+            </p>
+          </fieldset>
+          <button class="plain start-back" type="button">Back</button>
         </form>
         <aside class="sheet" aria-label="Your design">
           <div class="sheet-pic"></div>
           <h2 class="mid"></h2>
           <p class="sheet-line"></p>
+          <p class="sheet-fits" hidden></p>
           <div class="bill" data-sheet></div>
           <p class="acts">
             <a class="plain sheet-edit" href="../design/">Change it</a
@@ -60,11 +86,28 @@
       </section>
       <section class="thanks" hidden>
         <h2 class="huge" tabindex="-1">Put the kettle on.</h2>
-        <p class="lead">
-          On a real site, someone would call within a day to pick a time. Your design is saved in
-          the link above.
+        <ol class="rows thanks-next">
+          <li>
+            <h3>Within a day</h3>
+            <p>We call to pick a time, evenings and Saturdays included.</p>
+          </li>
+          <li>
+            <h3>Before the visit</h3>
+            <p>We look up your lot, so the hour in your yard is spent on the yard.</p>
+          </li>
+          <li>
+            <h3>Two days after</h3>
+            <p>One fixed price in writing, or an honest no. Neither costs anything.</p>
+          </li>
+        </ol>
+        <p class="acts">
+          <a class="fold-button thanks-design" href="../design/">Back to your design</a
+          ><a class="plain" href="../prices/#pay">Ways to pay for it</a>
         </p>
-        <a class="fold-button" href="../">Back to the start</a>
+        <p class="note">
+          You build homes like these?
+          <a href="../office/">See this enquiry arrive in the office</a>.
+        </p>
       </section>
     </main>
     <!-- end -->

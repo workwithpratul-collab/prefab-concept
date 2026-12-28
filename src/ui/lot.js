@@ -4,6 +4,8 @@ import { MODELS } from "../domain/home.js";
 import { check, EDGE, room, size, suggest } from "../domain/lot.js";
 import { clamp, el, need } from "./dom.js";
 import { gsap } from "./motion.js";
+import { note, noted } from "../data/store.js";
+import { decode, encode } from "../domain/home.js";
 import { still } from "../config.js";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -46,7 +48,7 @@ function hip(x, y, w, d) {
 export function startLot() {
   const root = /** @type {SVGSVGElement} */ (/** @type {unknown} */ (need(".lot-map svg")));
   const form = /** @type {HTMLFormElement} */ (need(".lot-form"));
-  const asked = Number(location.hash.slice(1));
+  const asked = Number(location.hash.slice(1)) || decode(noted("design")).feet;
   const start = MODELS.find((m) => m.feet === asked)?.feet ?? 40;
   for (const m of MODELS) {
     const l = el("label");
@@ -63,6 +65,8 @@ export function startLot() {
   /** @type {import("../domain/lot.js").Place} */
   let p = { x: 10, y: 100, turned: false, feet: start };
 
+  const narrow = matchMedia("(max-width: 60rem)");
+  narrow.addEventListener("change", () => drawGround());
   const ground = svg("g", {});
   const home = svg("g", {
     class: "l-home",
@@ -80,7 +84,11 @@ export function startLot() {
 
   const drawGround = () => {
     const { width: w, depth: d, house: h } = lot;
-    root.setAttribute("viewBox", `-9 -5 ${w + 18} ${d + 21}`);
+    // A phone shows the backyard and the house, not the street, so the numbers stay big enough to read.
+    root.setAttribute(
+      "viewBox",
+      narrow.matches ? `-5 -3 ${w + 10} ${up(h.y) + 5}` : `-9 -5 ${w + 18} ${d + 21}`,
+    );
     ground.replaceChildren(
       svg("rect", { x: -60, y: d + 3, width: w + 120, height: 20, class: "l-street" }),
       svg("path", { d: `M-60 ${d + 10}H${w + 60}`, class: "l-dash" }),
@@ -145,7 +153,13 @@ export function startLot() {
     need(".lot-out").classList.toggle("bad", !c.fits);
     home.setAttribute("aria-valuenow", String(Math.round(p.x)));
     home.setAttribute("aria-valuetext", c.why);
-    need(".l-go").setAttribute("href", `${ROOT}start/#${p.feet}-cedar`);
+    // A finish and extras chosen earlier stay with the home; only its length can change here.
+    const design = { ...decode(noted("design") || `${p.feet}-cedar`), feet: p.feet };
+    need(".l-go").setAttribute("href", `${ROOT}start/#${encode(design)}`);
+    note(
+      "fits",
+      c.fits ? `${Math.round(lot.width)} by ${Math.round(lot.depth)} ft yard. ${c.why}` : "",
+    );
   };
   /** @param {import("../domain/lot.js").Place} to */
   const glide = (to) => {
@@ -198,6 +212,27 @@ export function startLot() {
     read();
     best();
   });
+  // Most people do not know their lot by heart, so three everyday ones are a tap away.
+  for (const [name, w, d, h] of /** @type {[string,number,number,number][]} */ ([
+    ["Small", 50, 100, 34],
+    ["Usual", 60, 130, 38],
+    ["Roomy", 80, 150, 44],
+  ])) {
+    const b = el("button");
+    b.type = "button";
+    b.append(el("strong", "", name), el("span", "num", `${w} by ${d} ft`));
+    b.addEventListener("click", () => {
+      for (const [k, v] of [
+        ["width", w],
+        ["depth", d],
+        ["house", h],
+      ])
+        /** @type {HTMLInputElement} */ (form.elements.namedItem(String(k))).value = String(v);
+      read();
+      best();
+    });
+    need(".l-lots").append(b);
+  }
   need(".l-turn").addEventListener("click", () => {
     const a = size(p);
     const b = size({ ...p, turned: !p.turned });

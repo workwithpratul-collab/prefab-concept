@@ -16,4 +16,5 @@ Pushing to `main` runs every check, then publishes.
 - `index.html` and the folders beside it are the pages. `src/layout/` holds the shared header and footer.
 - `src/domain/home.js` is sizes and prices. `src/domain/lot.js` decides if a home fits a yard. Both are tested.
 - `src/ui/` draws and moves things. `src/data/` holds words and positions in the pictures.
+- `start/` takes an enquiry and `office/` receives it. Both use `src/domain/leads.js`.
 - `docs/HANDOVER.md` lists what a real client has to supply.

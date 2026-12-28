@@ -4,10 +4,11 @@ import { CLADS, decode, dollars, encode, EXTRAS, MODELS, price } from "../domain
 import { Blend } from "./blend.js";
 import { all, el, need } from "./dom.js";
 import { gsap } from "./motion.js";
+import { note, noted } from "../data/store.js";
 import { boardMap, drawPlan, sayPlan } from "./plan.js";
 
 export function startDesign() {
-  const d = decode(location.hash);
+  const d = decode(location.hash || noted("design"));
   const form = /** @type {HTMLFormElement} */ (need(".design-form"));
   const box = need(".design-pic");
   /** @type {"day"|"eve"} */
@@ -82,6 +83,7 @@ export function startDesign() {
     say(shown.p);
     const code = encode(d);
     history.replaceState(null, "", `#${code}`);
+    note("design", code);
     need(".d-go").setAttribute("href", `${ROOT}start/#${code}`);
     need("canvas", box).setAttribute("aria-label", sayPlan(d, light));
   };
@@ -108,6 +110,13 @@ export function startDesign() {
   );
   need(".d-copy").addEventListener("click", async () => {
     const out = need(".d-copied");
+    // Phones open their own share sheet, which already knows who the visitor talks to.
+    if (matchMedia("(pointer: coarse)").matches && navigator.share)
+      try {
+        return await navigator.share({ title: "A home for our backyard", url: location.href });
+      } catch (e) {
+        if (/** @type {Error} */ (e).name === "AbortError") return;
+      }
     try {
       await navigator.clipboard.writeText(location.href);
       out.textContent = "Copied. Anyone who opens the link sees this home.";
